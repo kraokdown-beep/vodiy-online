@@ -460,7 +460,7 @@ const supName=t=>D(t,'super').n;
 function newGame(k){
  if(NET&&NET.ws)try{NET.ws.close();}catch(e){}NET=null;NT=6;TEAMS=[0,1,2,3,4,5];BI=[0,1,2,3,4,5];REP=new Map();
  setCols();dv=DIFF[k];const fi=FACS.indexOf(pfac);fac=[pfac,...[1,2,3,4,5].map(i=>FACS[(fi+i)%3])];
- ents=[];shots=[];fx=[];pings=[];strikes=[];sel=[];placing=null;targeting=false;over=false;paused=false;nid=1;time=0;charge=TEAMS.map(()=>0);SUPC=TEAMS.map(()=>0);money=TEAMS.map(()=>3000);
+ ents=[];shots=[];fx=[];pings=[];strikes=[];sel=[];placing=null;targeting=false;over=false;paused=false;nid=1;time=0;charge=TEAMS.map(()=>0);SUPC=TEAMS.map(()=>0);money=TEAMS.map(()=>5000);
  vis=new Uint8Array(FC*FR);seen=new Uint8Array(FC*FR);
  piles=PILES0.map(([x,y,a])=>({pile:1,x,y,r:a>12000?30:26,amt:a}));oils=OIL0.map(([x,y])=>({oil:1,x,y,r:24,owner:-1,cp:0,ct:-1,tick:0}));
  BASE.forEach(([x,y],t)=>{const a=Math.atan2(CY-y,CX-x);add(t,'hq',x,y);add(t,'dozer',x+Math.cos(a)*74,y+Math.sin(a)*74);});
@@ -1154,7 +1154,7 @@ function newGameNet(S,slot,role){NET.slot=slot;NET.role=role;NET.got=0;const n=S
  fac=[];TEAM.length=0;TEAMD.length=0;TNAME.length=0;BI=[];
  for(let t=0;t<n;t++){const c=COLS[S.col[t]]||COLS[t];fac[m(t)]=S.fac[t];TEAM[m(t)]=c.c;TEAMD[m(t)]=c.d;TNAME[m(t)]=S.names[t]||c.n;BI[m(t)]=BORD[n][t];}
  dv=Object.assign({},DIFF.norm,{mul:1});ents=[];shots=[];fx=[];pings=[];strikes=[];sel=[];placing=null;targeting=false;over=false;paused=false;nid=1;time=0;
- charge=TEAMS.map(()=>0);SUPC=TEAMS.map(()=>0);money=TEAMS.map(()=>3000);vis=new Uint8Array(FC*FR);seen=new Uint8Array(FC*FR);REP=new Map();
+ charge=TEAMS.map(()=>0);SUPC=TEAMS.map(()=>0);money=TEAMS.map(()=>5000);vis=new Uint8Array(FC*FR);seen=new Uint8Array(FC*FR);REP=new Map();
  piles=PILES0.map(([x,y,a])=>({pile:1,x,y,r:30,amt:a}));oils=OIL0.map(([x,y])=>({oil:1,x,y,r:24,owner:-1,cp:0,ct:-1,tick:0}));
  if(role==='host')for(let t=0;t<n;t++){const[x,y]=BASE[BORD[n][t]],a=Math.atan2(CY-y,CX-x);add(t,'hq',x,y);add(t,'dozer',x+Math.cos(a)*74,y+Math.sin(a)*74);}
  ai={};BLD=ents.filter(e=>e.isB);P=TEAMS.map(power);fogUpdate();
