@@ -529,9 +529,9 @@ function truck(u,dt){
  const base=BLD.filter(e=>e.team===u.team&&e.type==='supply'&&e.built>=1).sort((a,b)=>dist(a,u)-dist(b,u))[0];
  if(!base)return;
  if(!u.load){let p=u.pile;if(!p||p.amt<=0){p=u.pile=piles.filter(q=>q.amt>0).sort((a,b)=>dist(a,base)-dist(b,base))[0];}if(!p)return;
-  if(dist(u,p)>p.r+u.r+8){moveTo(u,p.x,p.y,dt);u.lt=0;}else{u.lt=(u.lt||0)+dt;if(u.lt>4){const a=Math.min(100,p.amt);p.amt-=a;u.load=a;u.lt=0;}}}
+  if(dist(u,p)>p.r+u.r+8){moveTo(u,p.x,p.y,dt);u.lt=0;}else{u.lt=(u.lt||0)+dt;if(u.lt>2.5){const a=Math.min(100,p.amt);p.amt-=a;u.load=a;u.lt=0;}}}
  else if(dist(u,base)>base.r+u.r+10){moveTo(u,base.x,base.y,dt);u.ut=0;}
- else if((u.ut=(u.ut||0)+dt)<4){}
+ else if((u.ut=(u.ut||0)+dt)<2.5){}
  else{u.ut=0;const v=Math.round(u.load*(u.team?dv.mul:1));money[u.team]+=v;if(u.team===0)fx.push({k:'txt',x:base.x,y:base.y-base.r,s:'+$'+v,t:1.2,m:1.2});u.load=0;}
 }
 function jet(u,dt){const w=u.d.wpn;
