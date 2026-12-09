@@ -266,6 +266,17 @@ body.land .mshell{padding:10px 16px;gap:14px}body.land .mnav{gap:8px}body.land .
 .cmd.warn{border-left-color:#e0473a!important;background:linear-gradient(90deg,rgba(224,71,58,.3),rgba(255,255,255,.03))!important}
 .cmd.alt{border-left-color:#9b7a4a!important}
 #toast{background:rgba(14,10,6,.9)!important;border:0!important;border-left:2px solid #d8a33a!important;border-radius:0!important;font-family:Cinzel,serif;color:#f3ead8}
+
+/* safe areas, also when the page is rotated into landscape */
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+body.rot{--sl:env(safe-area-inset-top,0px);--st:env(safe-area-inset-right,0px);--sr:env(safe-area-inset-bottom,0px);--sb:env(safe-area-inset-left,0px)}
+#hud{padding-left:calc(10px + var(--sl))!important;padding-right:calc(10px + var(--sr))!important;padding-top:calc(4px + var(--st))!important}
+#panel{padding-left:calc(10px + var(--sl))!important;padding-right:calc(10px + var(--sr))!important;padding-bottom:calc(5px + var(--sb))!important}
+.pmlogo{left:calc(24px + var(--sl))!important;top:calc(10px + var(--st))!important}.pml{left:calc(24px + var(--sl))!important}
+.pmnote{right:calc(22px + var(--sr))!important;top:calc(14px + var(--st))!important}
+.pmp{left:calc(290px + var(--sl))!important;right:calc(20px + var(--sr))!important;bottom:calc(14px + var(--sb))!important}
+.gx{padding:calc(14px + var(--st)) calc(24px + var(--sr)) calc(14px + var(--sb)) calc(24px + var(--sl))!important}
+#toast{top:calc(60px + var(--st))!important}
 #end h1{text-align:center}#end p{text-align:center;color:var(--mut)}
 </style>
 <div id="menu" class="ov pm">
@@ -949,7 +960,8 @@ const inView=e=>{const[x,y,ok]=PJ(e.x,0,e.y);return ok&&x>0&&y>0&&x<VW&&y<VH;};
 const ehgt=e=>e.isB?(MH[e.type]||30):e.d.air?flyH(e):e.d.arm==='inf'?18:16;
 
 /* 2D overlay: hp bars, rings, texts, minimap */
-function mini(){const land=VW>VH&&VH<560,mw=land?Math.min(104,VH*.27):Math.min(118,VW*.29);return{x:VW-mw-10,y:land?50:62,w:mw,h:mw};}
+const _sp=document.createElement('div');_sp.style.cssText='position:fixed;left:0;top:0;width:var(--sr);height:var(--st);visibility:hidden;pointer-events:none';document.body.appendChild(_sp);
+function mini(){const land=VW>VH&&VH<560,mw=land?Math.min(104,VH*.27):Math.min(118,VW*.29),sr=_sp.offsetWidth||0,st=_sp.offsetHeight||0;return{x:VW-mw-10-sr,y:(land?50:62)+st,w:mw,h:mw};}
 function gpoly(x,y,r,n=28){ctx.beginPath();for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,[px,py]=PJ(x+Math.cos(a)*r,1,y+Math.sin(a)*r);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}}
 function drawOverlay(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,VW,VH);
  if(placing){ctx.setLineDash([8,8]);ctx.strokeStyle='rgba(60,170,90,.85)';ctx.fillStyle='rgba(120,230,140,.12)';ctx.lineWidth=2;for(const e of BLD)if(e.team===0&&inView(e)){gpoly(e.x,e.y,ZONE,40);ctx.fill();ctx.stroke();}ctx.setLineDash([]);}
