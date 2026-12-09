@@ -222,11 +222,21 @@ body.land .mshell{padding:10px 16px;gap:14px}body.land .mnav{gap:8px}body.land .
 .tgl{display:flex;gap:8px;align-items:center;margin-bottom:8px}.tgl input{width:20px;height:20px}
 @media(max-height:430px){.pml button{min-height:34px;padding:5px 12px}.pmlogo img{width:min(30vw,250px)}.pmnote{display:none}.pmp{top:56px}.pp{padding:10px 14px}.pp[data-pp=cmd] h3{display:none}.bn svg{height:min(42vh,165px)}}
 
+
+.pmlogo{top:10px}.pmlogo img{width:210px}.pmlogo small{font-size:9px;letter-spacing:5px}
+.pmnote{top:14px;display:flex!important;gap:16px;font-size:13px;color:#e8dfcc}.pmnote b{font-family:Cinzel,serif;color:#f0c766;font-size:17px}
+.pml{top:112px;bottom:auto;width:240px;gap:0}
+.pml button{font-size:15px;min-height:38px;padding:6px 14px;white-space:nowrap;letter-spacing:.5px}
+.pmp{left:300px;right:24px;top:60px;bottom:14px}
+.pp{max-width:460px;padding:12px 16px}.pp h3{font-size:15px}.pp p{font-size:13px}
+.rows button{min-height:40px;padding:6px 10px}.rows button b{font-size:14px;min-width:70px}
+.bn svg{height:150px!important}.pp[data-pp=cmd] h3{display:none}
+@media (min-height:600px) and (min-width:900px){.pmlogo img{width:300px}.pml{top:150px}.pml button{font-size:18px;min-height:46px}.bn svg{height:200px!important}.pmp{left:340px}}
 #end h1{text-align:center}#end p{text-align:center;color:var(--mut)}
 </style>
 <div id="menu" class="ov pm">
  <div class="pmlogo"><img src="logo.png" alt="DectaOne"><small>qorli front</small></div>
- <div class="pmnote" id="pmnote"><small>Yangi imkoniyat</small><b>Online jang · 2–6 kishi</b></div>
+ <div class="pmnote"><span>🏆 <b id="stW">0</b> g‘alaba</span><span>⚔ <b id="stG">0</b> jang</span></div>
  <nav class="pml" id="pml">
   <button data-p="solo">Jangni boshlash</button>
   <button data-p="online">Online</button>
@@ -247,7 +257,7 @@ body.land .mshell{padding:10px 16px;gap:14px}body.land .mnav{gap:8px}body.land .
   <div class="pp" data-pp="help"><h3>Qo‘llanma</h3><p><b>Pul.</b> Buldozer bilan Ta’minot markazi quring — yuk mashinalari qutilardan pul tashiydi.</p><p><b>Neft.</b> Neft bazasiga askar yuborib egallang.</p><p><b>Boshqaruv.</b> Birlikni bosing → xaritaga bosing. Ikki marta bosish — shu turdagi hammasi.</p><p><b>Xarita.</b> Ochilmagan joylar qorong‘i — u yerga razvedka yuboring.</p></div>
   <div class="pp" data-pp="set"><h3>Sozlamalar</h3><label class="tgl"><input type="checkbox" id="landck" checked> Yotiq ekranda o‘ynash</label><p class="hint">Telefonga o‘rnatish: Safari → Ulashish → «Ekranga qo‘shish».</p></div>
  </section>
- <div class="pmbar"><span><i id="whoSw"></i><b id="whoN">Qo‘mondon</b></span><span class="pmst">🏆 <b id="stW">0</b> g‘alaba · ⚔ <b id="stG">0</b> jang</span><span class="ver">DectaOne · v12</span></div>
+ <div hidden><i id="whoSw"></i><b id="whoN"></b></div>
 </div>
 <div id="lobby" class="ov" hidden><div class="card"><h1>Xona <span id="lobbyCode">····</span></h1><p id="lobbyMsg" class="sub"></p><div id="lobbyList"></div><button class="big" id="startnet" hidden>Jangni boshlash</button><button class="big alt2" id="leavenet">Chiqish</button></div></div>
 <div id="end" class="ov" hidden><div class="card"><h1 id="endT">G‘alaba!</h1><p id="endP"></p><button class="big" id="again">Qayta o‘ynash</button></div></div>
