@@ -671,7 +671,7 @@ const fogTex=new THREE.CanvasTexture(fogCv);fogTex.magFilter=THREE.LinearFilter;
 const fogMesh=new THREE.Mesh(new THREE.PlaneGeometry(WW,WH),new THREE.MeshBasicMaterial({map:fogTex,transparent:true,depthWrite:false}));fogMesh.rotation.x=-Math.PI/2;fogMesh.position.set(CX,3,CY);fogMesh.renderOrder=2;scene.add(fogMesh);
 
 /* geometry builder: merges primitives into one vertex-coloured, flat-shaded mesh */
-const VMAT=new THREE.MeshLambertMaterial({vertexColors:true});
+const VMAT=new THREE.MeshPhongMaterial({vertexColors:true,shininess:26,specular:0x2c2c28,flatShading:true});
 const _m=new THREE.Matrix4(),_c=new THREE.Color(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new THREE.Vector3(),_s=new THREE.Vector3();
 function colorize(g,col,fn){const p=g.attributes.position,n=g.attributes.normal,ca=new Float32Array(p.count*3);for(let i=0;i<p.count;i+=3){_c.set(fn?fn(p,n,i)||col:col);for(let k=0;k<3;k++){ca[(i+k)*3]=_c.r;ca[(i+k)*3+1]=_c.g;ca[(i+k)*3+2]=_c.b;}}g.setAttribute('color',new THREE.BufferAttribute(ca,3));return g;}
 function prep(geo,col,x,y,z,rx,ry,rz,sx,sy,sz,fn){if(typeof col==='function'){fn=col;col='#888';}const g=geo.index?geo.toNonIndexed():geo;geo!==g&&geo.dispose();_e.set(rx,ry,rz);_q.setFromEuler(_e);_m.compose(_v.set(x,y,z),_q,_s.set(sx,sy,sz));g.applyMatrix4(_m);g.computeVertexNormals();return colorize(g,col,fn);}
@@ -690,6 +690,7 @@ function G(){const L=[];const a={
  roof(w,h,d,x,y,z,col){return a.add(new THREE.CylinderGeometry(0,1,1,4,1),col,x,y+h/2,z,0,Math.PI/4,0,w*.71,h,d*.71);},
  flag(x,y,z,h,col){a.cyl(.7,.7,h,x,y,z,'#3a3a33',5);return a.box(.6,6,11,x,y+h-6,z+5.6,col);},
  cbox(w,h,d,x,y,z,col,o={}){const geo=new THREE.BoxGeometry(w,h,d,Math.max(1,Math.round(w/3)),Math.max(1,Math.round(h/3)),Math.max(1,Math.round(d/3)));const pa=geo.attributes.position;
+  const ch=o.ch??Math.min(w,h,d)*.16;if(ch>0)for(let i=0;i<pa.count;i++){const X=pa.getX(i),Y=pa.getY(i),Z=pa.getZ(i),hx=w/2-ch,hy=h/2-ch,hz=d/2-ch;let ex=Math.max(0,Math.abs(X)-hx),ey=Math.max(0,Math.abs(Y)-hy),ez=Math.max(0,Math.abs(Z)-hz);const sm=ex+ey+ez;if(sm>ch*1.01){const f=ch/sm;ex*=f;ey*=f;ez*=f;if(Math.abs(X)>hx)pa.setX(i,Math.sign(X)*(hx+ex));if(Math.abs(Y)>hy)pa.setY(i,Math.sign(Y)*(hy+ey));if(Math.abs(Z)>hz)pa.setZ(i,Math.sign(Z)*(hz+ez));}}
   for(let i=0;i<pa.count;i++){const t=(pa.getY(i)+h/2)/h,X=pa.getX(i);const ax=X>0?(o.tf??o.tx??1):(o.tb??o.tx??1);pa.setX(i,X*(1-(1-ax)*t)+(o.ox||0)*t);pa.setZ(i,pa.getZ(i)*(1-(1-(o.tz??1))*t));}
   return a.add(geo,col,x,y+h/2,z,0,o.ry||0,o.rz||0);},
  ext(pts,dep,x,y,z,col,rx=-Math.PI/2,ry=0,rz=0){const sh=new THREE.Shape();pts.forEach(([u,v],i)=>i?sh.lineTo(u,v):sh.moveTo(u,v));const geo=new THREE.ExtrudeGeometry(sh,{depth:dep,bevelEnabled:false});geo.translate(0,0,-dep/2);return a.add(geo,col,x,y,z,rx,ry,rz);},
@@ -1198,8 +1199,8 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  draw(dt);if(started){acc+=dt;if(acc>.2){acc=0;hud();panel();}}
  requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
-if(location.hash==='#garage'){const GS=new THREE.Scene();GS.background=new THREE.Color('#c9ccc8');GS.add(new THREE.HemisphereLight('#ffffff','#7a7a70',.75));const dl=new THREE.DirectionalLight('#fff4e0',.85);dl.position.set(-200,400,150);dl.castShadow=true;Object.assign(dl.shadow.camera,{left:-400,right:400,top:400,bottom:-400});dl.shadow.mapSize.set(2048,2048);GS.add(dl);
- const gp=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.MeshLambertMaterial({color:'#bfc2bd'}));gp.rotation.x=-Math.PI/2;gp.receiveShadow=true;GS.add(gp);
+if(location.hash==='#garage'){const GS=new THREE.Scene();GS.background=new THREE.Color('#9a9e98');GS.add(new THREE.HemisphereLight('#e8eef5','#55524a',.5));const dl=new THREE.DirectionalLight('#fff1dc',1);dl.position.set(-200,400,150);dl.castShadow=true;Object.assign(dl.shadow.camera,{left:-400,right:400,top:400,bottom:-400});dl.shadow.mapSize.set(2048,2048);GS.add(dl);
+ const gp=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.MeshLambertMaterial({color:'#a7aaa4'}));gp.rotation.x=-Math.PI/2;gp.receiveShadow=true;GS.add(gp);
  const ROWS=[['usa',0,['tank','paladin','jeep','avenger','tomahawk','dozer','heli','jet','truck*']],['china',1,['tank','gattling','dragon','heavy','inferno','nuke','jet','truck']],['gla',3,['scorpion','marauder','technical','buggy','quad','scud','truck']]];
  const TK=location.search.includes('tk');const TT=['tank','paladin','gattling','dragon','heavy','scorpion','marauder'];ROWS.forEach(([F,ci,list],r)=>(TK?list.filter(x=>TT.includes(x)):list).forEach((ty,i)=>{const air=ty.endsWith('*');ty=ty.replace('*','');const d=air?Object.assign({},U[ty],{air:1}):U[ty];const md=umodel(ty,F,COLS[ci].c,COLS[ci].d,d);const root=new THREE.Group();const b=new THREE.Mesh(md.geo,VMAT);b.castShadow=true;root.add(b);
   if(md.tur){const t=new THREE.Mesh(md.tur,VMAT);t.position.y=md.turY;t.rotation.y=.35;t.castShadow=true;root.add(t);}for(const rr of md.rot||[]){const m=new THREE.Mesh(rr.tail?tailRotorGeo:rotorGeo,VMAT);m.position.set(rr.x,rr.y,0);if(rr.tail)m.rotation.x=Math.PI/2;root.add(m);}
