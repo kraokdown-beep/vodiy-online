@@ -1,4 +1,4 @@
-# Vodiy Qo'mondoni — online
+# DectaOne — online
 
 Telefon uchun 3D strategiya o'yini (Telegram Mini App). Bu repo o'yinni ham beradi, o'yinchilarni ham bir-biriga ulaydi.
 

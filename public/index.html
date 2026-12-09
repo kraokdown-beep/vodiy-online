@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Vodiy Qo‘mondoni</title>
-<meta name="claude:search" content="Telefon uchun 3D real vaqtli strategiya o‘yini (RTS), qorli xaritada 6 shtab bilan, hajmli (2.5D) binolar va minoralar bilan; uch tomon — AQSh, Xitoy, GLA, har birining o‘z texnikasi: rang va tomon tanlash, uch shtab — siz va ikki kompyuter raqib, hamma hammaga qarshi. Egallanadigan neft bazalari. Yashil vodiy xaritasi: ko‘l, daryo, tog‘lar, shamolda tebranuvchi daraxtlar, bulut soyalari. Baza qurish, elektr va ta’minot, askar, tank, vertolyot va qiruvchi samolyot; tuman, sotish va ta’mirlash. Klassik baza-qurish strategiyalari uslubida.">
+<title>DectaOne</title>
+<meta name="claude:search" content="DectaOne — telefon uchun 3D real vaqtli strategiya o‘yini (RTS), qorli xaritada 6 shtab bilan, hajmli (2.5D) binolar va minoralar bilan; uch tomon — AQSh, Xitoy, GLA, har birining o‘z texnikasi: rang va tomon tanlash, uch shtab — siz va ikki kompyuter raqib, hamma hammaga qarshi. Egallanadigan neft bazalari. Yashil vodiy xaritasi: ko‘l, daryo, tog‘lar, shamolda tebranuvchi daraxtlar, bulut soyalari. Baza qurish, elektr va ta’minot, askar, tank, vertolyot va qiruvchi samolyot; tuman, sotish va ta’mirlash. Klassik baza-qurish strategiyalari uslubida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +89,7 @@ body.land #panel{padding:5px 10px;padding-bottom:max(5px,env(safe-area-inset-bot
 .mshell{display:flex;gap:18px;width:100%;height:100%;padding:max(18px,env(safe-area-inset-top)) 18px 18px;overflow:auto}
 .mnav{flex:0 0 min(330px,100%);display:flex;flex-direction:column;gap:12px}
 .brand h1{font-family:'Black Ops One',sans-serif;font-weight:400;font-size:clamp(34px,8vw,50px);line-height:.98;margin:0;color:#fff;text-shadow:0 3px 0 #2a3a4a,0 8px 24px rgba(0,0,0,.5)}
+.brand h1 .one{color:var(--acc)}
 .brand p{margin:6px 0 0;color:#c9d4de;font-size:14px;max-width:32ch}
 .who{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 10px}
 .who i{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid #fff}.who span{flex:1;display:flex;flex-direction:column}.who b{font-size:15px}.who small{color:#aab6c2;font-size:12px}
@@ -120,13 +121,13 @@ body.land #panel{padding:5px 10px;padding-bottom:max(5px,env(safe-area-inset-bot
 .rules{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;color:#dbe3ea}
 @media(max-width:700px){.mshell{flex-direction:column}.mnav{flex:none}.mpane{flex:none}.scr{width:100%}.mv{background:rgba(14,18,24,.82)}.ocards{grid-template-columns:minmax(0,1fr)}}
 body.inmenu #hud,body.inmenu #panel{visibility:hidden}
-body.land .mshell{padding:10px 16px;gap:14px}body.land .mnav{gap:8px}body.land .brand h1{font-size:28px}body.land .brand h1 br{display:none}body.land .who{padding:4px 10px}body.land .who i{width:22px;height:22px}body.land .lnk{min-height:34px}body.land .mbtns{gap:6px}body.land .ver{display:none}body.land .brand p{display:none}body.land .mb{min-height:44px;padding:6px 14px}body.land .mb small{display:none}body.land .mb b{font-size:17px}body.land .scr{max-height:calc(100% - 4px);overflow:auto;padding:14px}
+body.land .mshell{padding:10px 16px;gap:14px}body.land .mnav{gap:8px}body.land .brand h1{font-size:28px}body.land .who{padding:4px 10px}body.land .who i{width:22px;height:22px}body.land .lnk{min-height:34px}body.land .mbtns{gap:6px}body.land .ver{display:none}body.land .brand p{display:none}body.land .mb{min-height:44px;padding:6px 14px}body.land .mb small{display:none}body.land .mb b{font-size:17px}body.land .scr{max-height:calc(100% - 4px);overflow:auto;padding:14px}
 #end h1{text-align:center}#end p{text-align:center;color:var(--mut)}
 </style>
 <div id="menu" class="ov mv">
 <div class="mshell">
  <aside class="mnav">
-  <div class="brand"><h1>Vodiy <br>Qo‘mondoni</h1><p>Qorli vodiyda 3D strategiya. Baza quring, neftni egallang, raqib shtablarini yo‘q qiling.</p></div>
+  <div class="brand"><h1>Decta<span class="one">One</span></h1><p>Qorli vodiyda 3D strategiya. Baza quring, neftni egallang, raqib shtablarini yo‘q qiling.</p></div>
   <div class="who"><i id="whoSw"></i><span><b id="whoName">O‘yinchi</b><small id="whoFac">AQSh</small></span><button id="editWho" class="lnk">o‘zgartirish</button></div>
   <nav class="mbtns">
    <button class="mb pri" data-go="solo"><b>Yakka o‘yin</b><small>5 ta kompyuter raqibga qarshi</small></button>

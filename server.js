@@ -1,4 +1,4 @@
-// Vodiy Qo'mondoni — online server.
+// DectaOne — online server.
 // Serves the game page and relays messages between players in 4-digit rooms.
 // The room creator's phone runs the battle; the others send it their orders.
 const http = require('http');
@@ -72,4 +72,4 @@ wss.on('connection', ws => {
 
 setInterval(() => { wss.clients.forEach(ws => { if (!ws.alive) return ws.terminate(); ws.alive = false; ws.ping(); }); }, 25000);
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log('Vodiy Qo‘mondoni server: ' + PORT));
+server.listen(PORT, () => console.log('DectaOne server: ' + PORT));
