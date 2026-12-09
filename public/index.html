@@ -339,6 +339,18 @@ body:not(.inmenu) #mist{opacity:.55}
 .gx{background:linear-gradient(180deg,rgba(34,36,40,.92),rgba(22,24,28,.9))!important;color:#ece8e2!important}
 .gxl .sub,.gxe p{color:#bdb8b1!important}.gxcode{color:#e0675a!important}.gxr{background:rgba(255,255,255,.05)!important}.gxr h3,.gxe h1{color:#f1ede7!important}
 #lobby .lp{background:rgba(255,255,255,.06)!important;color:#ece8e2!important}#lobby .lp small{color:#a8a39c!important}.gx .ghost{border-color:#c25a4e!important;color:#e0a59c!important}
+
+/* in-game HUD in menu palette: charcoal + crimson */
+#hud,#panel{background:linear-gradient(180deg,rgba(40,42,46,.92),rgba(28,30,34,.9))!important;border-color:rgba(160,60,50,.75)!important}
+#hud #money{color:#f1ede7!important;text-shadow:none!important}#hud #pwr{border-left-color:#a33a30!important;color:#cfcac3!important;text-transform:uppercase;letter-spacing:1px}
+#gp,#sw,#pause,#rotb{border-color:rgba(255,255,255,.14)!important;color:#efe9e2!important}
+#gp{background:linear-gradient(90deg,#7a2620 var(--c),rgba(255,255,255,.05) var(--c))!important}#gp.ready{background:linear-gradient(160deg,#9a3329,#6a1f19)!important;color:#fff!important}
+#sw{background:linear-gradient(90deg,#5e1c17 var(--c),rgba(255,255,255,.05) var(--c))!important}#pause,#rotb{background:rgba(255,255,255,.05)!important}
+#pinfo{color:#a8a39c!important}#pinfo b{color:#f1ede7!important}
+.cmd{border-left-color:#a33a30!important;background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important}
+.cmd b{color:#f1ede7!important}.cmd small{color:#c9a59f!important}
+.cmd:active{background:rgba(160,60,50,.35)!important}.cmd.on{background:linear-gradient(160deg,#7d2a23,#5e1c17)!important}.cmd.on b,.cmd.on small{color:#fff!important}
+#toast{background:rgba(32,34,38,.94)!important;border-left-color:#a33a30!important;color:#f1ede7!important}
 #end h1{text-align:center}#end p{text-align:center;color:var(--mut)}
 </style>
 <div id="menu" class="ov rm">
@@ -1263,7 +1275,7 @@ function drawOverlay(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,VW,VH
  for(const e of ents){if(!shown(e))continue;ctx.fillStyle=TEAM[e.team];const s=e.isB?Math.max(3,e.r*k*1.8):2.2;ctx.fillRect(m.x+e.x*k-s/2,m.y+e.y*k-s/2,s,s);}
  ctx.drawImage(fogCv,m.x,m.y,m.w,m.h);for(const p of piles){if(p.amt<=0)continue;const px=m.x+p.x*k,py=m.y+p.y*k;ctx.fillStyle='#1d1406';ctx.fillRect(px-3.5,py-3.5,7,7);ctx.fillStyle='#f0c766';ctx.fillRect(px-2.5,py-2.5,5,5);}
  ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.beginPath();[[0,0],[VW,0],[VW,VH],[0,VH]].forEach(([sx,sy],i)=>{const w=toW(sx,sy);const px=m.x+Math.max(0,Math.min(WW,w.x))*k,py=m.y+Math.max(0,Math.min(WH,w.y))*k;i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.closePath();ctx.stroke();
- ctx.strokeStyle='#d8a33a';ctx.lineWidth=1.5;ctx.strokeRect(m.x-2,m.y-2,m.w+4,m.h+4);
+ ctx.strokeStyle='#a33a30';ctx.lineWidth=2;ctx.strokeRect(m.x-2,m.y-2,m.w+4,m.h+4);
  const vg=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.35,VW/2,VH/2,Math.max(VW,VH)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,30,45,.28)');ctx.fillStyle=vg;ctx.fillRect(0,0,VW,VH);}
 
 const FOGU={value:0};
