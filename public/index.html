@@ -27,7 +27,6 @@ body.rot #app{transform:rotate(90deg) translateY(-100%);transform-origin:0 0}
 #hud,#panel,#toast,.ov{position:absolute!important}
 body.land #hud{padding:4px 10px}body.land #money{font-size:18px}body.land #gp,body.land #sw,body.land #pause,body.land #rotb{height:34px}
 body.land #panel{padding:5px 10px;padding-bottom:max(5px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}body.land #pinfo{margin:0;width:26%;white-space:normal;font-size:12px;max-height:40px}body.land #pbtns{flex:1}body.land .cmd{min-height:44px;padding:4px 9px}body.land .cmd b{font-size:13px}
-body.land .card{width:min(760px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;padding:14px 16px}body.land .card>svg,body.land .card>h1,body.land .card>.sub,body.land .card>ol{grid-column:1}body.land .card>h2,body.land .card>.fac,body.land .card>.cols,body.land .card>.diff{grid-column:2}body.land .card>ol{grid-row:4/9}body.land .card svg{display:none}
 #rotb{width:40px;height:40px;border-radius:8px;border:1px solid var(--edge);background:var(--hull2);font-weight:800;font-size:18px}
 #hud{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top));background:linear-gradient(var(--hull),#23241bdd);border-bottom:2px solid var(--edge);z-index:5}
 #money{font-family:'Black Ops One',sans-serif;font-size:22px;color:var(--acc);min-width:84px}
@@ -86,39 +85,95 @@ body.land .card{width:min(760px,100%);display:grid;grid-template-columns:minmax(
 .big{width:100%;background:var(--acc);color:#1d1a10;font-size:17px;margin-top:6px}
 .cols{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.cols button{width:44px;height:44px;border-radius:50%;border:3px solid #1c1d15;box-shadow:0 0 0 1px var(--edge)}.cols button.on{box-shadow:0 0 0 3px var(--acc)}
 .onl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;margin-bottom:6px}.onl input{min-height:46px;border-radius:10px;border:1px solid var(--edge);background:#16170f;color:var(--ink);padding:0 12px;font:16px Rubik,sans-serif}.onl button{min-height:46px;border-radius:10px;border:1px solid var(--edge);background:#2f5a26;font-weight:600}.note{font-size:12px;color:var(--mut);margin:0 0 10px}#lobbyCode{letter-spacing:4px}#lobbyList{display:grid;gap:6px;margin:10px 0}.lp{display:flex;align-items:center;gap:10px;background:var(--hull2);border:1px solid var(--edge);border-radius:10px;padding:8px 10px}.lp i{width:18px;height:18px;border-radius:50%;flex:none}.lp b{flex:1;font-weight:600}.lp small{color:var(--mut)}.big.alt2{background:var(--hull2);color:var(--ink)}
+.mv{padding:0;align-items:stretch;justify-content:flex-start;background:linear-gradient(90deg,rgba(14,18,24,.92) 0,rgba(14,18,24,.78) 38%,rgba(14,18,24,.25) 70%,rgba(14,18,24,.1) 100%)}
+.mshell{display:flex;gap:18px;width:100%;height:100%;padding:max(18px,env(safe-area-inset-top)) 18px 18px;overflow:auto}
+.mnav{flex:0 0 min(330px,100%);display:flex;flex-direction:column;gap:12px}
+.brand h1{font-family:'Black Ops One',sans-serif;font-weight:400;font-size:clamp(34px,8vw,50px);line-height:.98;margin:0;color:#fff;text-shadow:0 3px 0 #2a3a4a,0 8px 24px rgba(0,0,0,.5)}
+.brand p{margin:6px 0 0;color:#c9d4de;font-size:14px;max-width:32ch}
+.who{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 10px}
+.who i{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid #fff}.who span{flex:1;display:flex;flex-direction:column}.who b{font-size:15px}.who small{color:#aab6c2;font-size:12px}
+.lnk{background:none;border:0;color:var(--acc);font-weight:600;font-size:13px;min-height:40px;padding:0 6px}
+.mbtns{display:grid;gap:8px}
+.mb{text-align:left;display:flex;flex-direction:column;gap:2px;padding:12px 16px;min-height:60px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(30,38,48,.85);color:#fff}
+.mb b{font-family:'Black Ops One',sans-serif;font-weight:400;font-size:20px;letter-spacing:.3px}.mb small{color:#aab6c2;font-size:12px}
+.mb.pri{background:linear-gradient(#f4bf4a,#e0a12c);border-color:#ffd47a;color:#1d1a10}.mb.pri small{color:#4a3a14}
+.mb.on{outline:2px solid var(--acc);outline-offset:2px}
+.tgl{display:flex;align-items:center;gap:8px;font-size:13px;color:#c9d4de}.tgl input{width:20px;height:20px}
+.ver{margin:auto 0 0;font-size:11px;color:#7f8c98}
+.mpane{flex:1;min-width:0;display:flex;align-items:flex-start}
+.scr{display:none;width:min(520px,100%);background:rgba(20,26,34,.9);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.scr.on{display:block;animation:scrIn .25s ease-out}
+@keyframes scrIn{from{opacity:0;transform:translateY(8px)}}
+.st{font-family:'Black Ops One',sans-serif;font-weight:400;font-size:26px;margin:0 0 6px;color:#fff}
+.hint{font-size:13px;color:#aab6c2;margin:0 0 12px}
+.lab{display:block;font-size:12px;color:#aab6c2;margin:10px 0 6px}
+.inp{width:100%;min-height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#0f141a;color:#fff;padding:0 12px;font:16px Rubik,sans-serif}
+.inp.code{font-family:'Black Ops One',sans-serif;font-size:26px;letter-spacing:10px;text-align:center}
+.scr .fac{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scr .fac button,.scr .diff button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.diff button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.diff button small{font-size:11px;color:#aab6c2;font-weight:400}
+.diff button:nth-child(2){background:rgba(255,255,255,.06);color:inherit;border-color:rgba(255,255,255,.16)}
+.diff button.on{background:#3e3418;border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.big.go{margin-top:14px;font-family:'Black Ops One',sans-serif;font-weight:400;font-size:20px}
+.ocards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.oc{display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px}.oc b{font-size:16px}.oc small{color:#aab6c2;font-size:12px}.oc .big{margin-top:auto}
+.rules{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;color:#dbe3ea}
+@media(max-width:700px){.mshell{flex-direction:column}.mnav{flex:none}.mpane{flex:none}.scr{width:100%}.mv{background:rgba(14,18,24,.82)}.ocards{grid-template-columns:minmax(0,1fr)}}
+body.inmenu #hud,body.inmenu #panel{visibility:hidden}
+body.land .mshell{padding:10px 16px;gap:14px}body.land .mnav{gap:8px}body.land .brand h1{font-size:28px}body.land .brand h1 br{display:none}body.land .who{padding:4px 10px}body.land .who i{width:22px;height:22px}body.land .lnk{min-height:34px}body.land .mbtns{gap:6px}body.land .ver{display:none}body.land .brand p{display:none}body.land .mb{min-height:44px;padding:6px 14px}body.land .mb small{display:none}body.land .mb b{font-size:17px}body.land .scr{max-height:calc(100% - 4px);overflow:auto;padding:14px}
 #end h1{text-align:center}#end p{text-align:center;color:var(--mut)}
 </style>
-<div id="menu" class="ov"><div class="card">
-<svg viewBox="0 0 400 160" aria-hidden="true">
-<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d4ea"/><stop offset="1" stop-color="#f2f6fa"/></linearGradient></defs>
-<rect width="400" height="160" fill="url(#sk)"/><circle cx="330" cy="40" r="18" fill="#fff7d6"/>
-<path d="M150 112 L215 42 L250 74 L282 30 L360 112Z" fill="#7d7a6e"/><path d="M215 42 L230 60 L205 62Z M282 30 L298 52 L272 50Z" fill="#f2f3ef"/>
-<path d="M0 112 Q100 88 200 108 T400 100 V160 H0Z" fill="#e9eef3"/><path d="M0 132 Q120 112 240 130 T400 124 V160 H0Z" fill="#d3dde8"/>
-<ellipse cx="300" cy="128" rx="60" ry="9" fill="#cfe6f1"/>
-<g fill="#2f5a22"><circle cx="40" cy="100" r="14"/><circle cx="58" cy="96" r="12"/><circle cx="350" cy="104" r="12"/></g><g fill="#5a3a1c"><rect x="38" y="108" width="4" height="10"/><rect x="348" y="112" width="4" height="9"/></g>
-<g transform="translate(118 108)"><rect x="0" y="10" width="74" height="16" rx="7" fill="#2d2c26"/><rect x="6" y="0" width="62" height="14" rx="3" fill="#3f86e8"/><rect x="24" y="-10" width="26" height="12" rx="4" fill="#1f4f99"/><rect x="48" y="-7" width="46" height="5" fill="#222"/></g>
-<g transform="translate(90 40) rotate(-12)"><path d="M0 0 L-22 -12 L-16 0 L-22 12Z M-6 -2 L-30 -2 L-30 2 L-6 2Z" fill="#a35bd6"/><path d="M8 0 L-10 -4 L-10 4Z" fill="#5b2a85"/></g>
-</svg>
-<h1>Vodiy Qo‘mondoni</h1>
-<div class="sub">Test versiya 9 · 3D, 6 shtab, online</div>
-<ol>
-<li><b>Buldozer</b> bilan Elektr stansiya, Ta’minot, Kazarma, Zavod va Aerodrom quring (GLA’da elektr va aerodrom yo‘q).</li>
-<li>Birlikni bosing → xaritaga bosing: yuradi. Dushmanga bosing: hujum. Ikki marta bosish — shu turdagi hammasi.</li>
-<li>Suv, tog‘, tosh va archalardan faqat havo kuchlari o‘tadi. Muzlagan ko‘l ustidan yursa bo‘ladi.</li>
-<li><b>Neft bazasi</b>ni askar yoki granatachi bilan egallang — har 5 soniyada pul beradi va boshqalar tortib olishi mumkin.</li>
-<li>6 shtab: siz va 5 raqib. Hamma raqib shtablarini yo‘q qilsangiz — g‘alaba. Raqiblar bir-biri bilan ham urushadi.</li>
-</ol>
-<h2>Tomoningizni tanlang</h2>
-<div class="fac"><button data-f="usa" class="on"><b>AQSh</b><small>Qimmat, yuqori texnologiya: yuk vertolyoti, Patriot, Strategiya markazi. Superqurol: zarrachali to‘p.</small></button><button data-f="china"><b>Xitoy</b><small>Ko‘pchilik kuchi (to‘da bonusi), atom reaktori, og‘ir tank, yadroviy to‘p. Superqurol: yadro raketasi.</small></button><button data-f="gla"><b>GLA</b><small>Arzon va tez, elektr kerak emas, havo kuchi yo‘q, Qora bozor. Superqurol: Scud bo‘roni.</small></button></div>
-<h2>Rangingiz: <b id="cname" style="color:var(--ink)">Ko‘k</b></h2>
-<div class="cols" id="cols"></div>
-<h2>Qiyinlik — bosing va boshlang</h2>
-<h2>Online — do‘stlar bilan</h2>
-<div class="onl"><input id="nick" placeholder="Ismingiz" maxlength="14"><button id="mkroom">Xona ochish</button><input id="rcode" placeholder="Kod" inputmode="numeric" maxlength="4"><button id="joinroom">Kirish</button></div>
-<p id="onlineNote" class="note"></p>
-<label style="display:flex;gap:8px;align-items:center;margin:0 0 10px;font-size:14px"><input type="checkbox" id="landck" checked style="width:20px;height:20px"> Gorizontal (yotiq) ekranda o‘ynash</label>
-<div class="diff"><button data-d="easy">Oson</button><button data-d="norm">O‘rta</button><button data-d="hard">Qiyin</button></div>
-</div></div>
+<div id="menu" class="ov mv">
+<div class="mshell">
+ <aside class="mnav">
+  <div class="brand"><h1>Vodiy <br>Qo‘mondoni</h1><p>Qorli vodiyda 3D strategiya. Baza quring, neftni egallang, raqib shtablarini yo‘q qiling.</p></div>
+  <div class="who"><i id="whoSw"></i><span><b id="whoName">O‘yinchi</b><small id="whoFac">AQSh</small></span><button id="editWho" class="lnk">o‘zgartirish</button></div>
+  <nav class="mbtns">
+   <button class="mb pri" data-go="solo"><b>Yakka o‘yin</b><small>5 ta kompyuter raqibga qarshi</small></button>
+   <button class="mb" data-go="online"><b>Online</b><small>do‘stlar bilan, 2–6 kishi</small></button>
+   <button class="mb" data-go="help"><b>Qanday o‘ynaladi</b><small>qisqa qo‘llanma</small></button>
+  </nav>
+  <label class="tgl"><input type="checkbox" id="landck" checked> Yotiq ekranda o‘ynash</label>
+  <p class="ver">Test versiya 10</p>
+ </aside>
+ <section class="mpane" id="pane">
+  <div class="scr" data-scr="who">
+   <h2 class="st">Qo‘mondon</h2>
+   <label class="lab">Ismingiz</label><input id="nick" class="inp" placeholder="Ismingiz" maxlength="14">
+   <label class="lab">Tomon</label>
+   <div class="fac"><button data-f="usa" class="on"><b>AQSh</b><small>Yuqori texnologiya, vertolyot va samolyot. Superqurol: zarrachali to‘p.</small></button><button data-f="china"><b>Xitoy</b><small>To‘da kuchi, og‘ir tank, yadroviy to‘p. Superqurol: yadro raketasi.</small></button><button data-f="gla"><b>GLA</b><small>Arzon va tez, elektrsiz, Qora bozor. Superqurol: Scud bo‘roni.</small></button></div>
+   <label class="lab">Rang: <b id="cname">Ko‘k</b></label><div class="cols" id="cols"></div>
+   <button class="big" data-go="back">Saqlash</button>
+  </div>
+  <div class="scr" data-scr="solo">
+   <h2 class="st">Yakka o‘yin</h2>
+   <p class="hint">Siz va 5 ta kompyuter raqib, hamma hammaga qarshi. Tomon va rangni chapdagi «o‘zgartirish» orqali tanlaysiz.</p>
+   <label class="lab">Qiyinlik</label>
+   <div class="diff"><button data-d="easy"><b>Oson</b><small>sekin raqib</small></button><button data-d="norm" class="on"><b>O‘rta</b><small>tavsiya</small></button><button data-d="hard"><b>Qiyin</b><small>tez hujum</small></button></div>
+   <button class="big go" id="startSolo">Jangga!</button>
+  </div>
+  <div class="scr" data-scr="online">
+   <h2 class="st">Online</h2>
+   <p id="onlineNote" class="hint">Bir kishi xona ochadi va 4 xonali kodni do‘stlariga yuboradi. Jangni xona egasining telefoni boshqaradi.</p>
+   <div class="ocards">
+    <div class="oc"><b>Xona ochish</b><small>Kod olasiz va do‘stlarni kutasiz</small><button class="big go" id="mkroom">Xona ochish</button></div>
+    <div class="oc"><b>Xonaga kirish</b><small>Do‘stingiz bergan kodni kiriting</small><input id="rcode" class="inp code" placeholder="0000" inputmode="numeric" maxlength="4"><button class="big" id="joinroom">Kirish</button></div>
+   </div>
+  </div>
+  <div class="scr" data-scr="help">
+   <h2 class="st">Qanday o‘ynaladi</h2>
+   <ol class="rules">
+    <li><b>Buldozer</b> bilan Elektr stansiya, Ta’minot markazi, Kazarma, Zavod va Aerodrom quring (GLA’da elektr va aerodrom yo‘q).</li>
+    <li>Yuk mashinalari qutilardan pul tashiydi. <b>Neft bazasi</b>ni askar bilan egallasangiz, doimiy pul beradi.</li>
+    <li>Birlikni bosing, keyin xaritaga bosing — yuradi. Dushmanga bosing — hujum qiladi. Ikki marta bosish — shu turdagi hammasi tanlanadi.</li>
+    <li>Barmoq bilan torting — xarita suriladi, ikki barmoq — yaqinlashtirish.</li>
+    <li>Suv, tog‘, tosh va archalardan faqat havo kuchlari o‘tadi. Muzlagan ko‘l ustidan yursa bo‘ladi.</li>
+    <li>Superqurol binosini quring — tepada qizil <b>Super</b> tugmasi chiqadi.</li>
+   </ol>
+  </div>
+ </section>
+</div>
+</div>
 <div id="lobby" class="ov" hidden><div class="card"><h1>Xona <span id="lobbyCode">····</span></h1><p id="lobbyMsg" class="sub"></p><div id="lobbyList"></div><button class="big" id="startnet" hidden>Jangni boshlash</button><button class="big alt2" id="leavenet">Chiqish</button></div></div>
 <div id="end" class="ov" hidden><div class="card"><h1 id="endT">G‘alaba!</h1><p id="endP"></p><button class="big" id="again">Qayta o‘ynash</button></div></div>
 
@@ -690,7 +745,9 @@ function drawOverlay(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,VW,VH
  ctx.strokeStyle='#4a4c38';ctx.lineWidth=2;ctx.strokeRect(m.x-2,m.y-2,m.w+4,m.h+4);
  const vg=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.35,VW/2,VH/2,Math.max(VW,VH)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,30,45,.28)');ctx.fillStyle=vg;ctx.fillRect(0,0,VW,VH);}
 
-function draw(dt=0){if(!started){R3.render(scene,camera);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ov2.width,ov2.height);return;}
+function draw(dt=0){fogMesh.visible=started;if(draw.m!==!started){draw.m=!started;document.body.classList.toggle('inmenu',!started);}if(!started){const tt=performance.now()/1000;cam.z=.85;cam.x=CX+Math.cos(tt*.035)*900;cam.y=CY+Math.sin(tt*.035)*900;camUpdate();WINDU.t.value=tt;WINDU.w.value=1;
+  const sp=snowGeo.attributes.position.array;for(let i=0;i<SNOWN;i++){sp[i*3+1]-=dt*(40+(i%7)*6);sp[i*3]+=dt*30;if(sp[i*3+1]<0){sp[i*3+1]=650;sp[i*3]=(Math.random()-.5)*2000;}if(sp[i*3]>1000)sp[i*3]-=2000;}snowGeo.attributes.position.needsUpdate=true;snowPts.position.set(cam.x,0,cam.y);
+  if(piles)syncPiles();R3.render(scene,camera);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ov2.width,ov2.height);return;}
  const wind=.75+.5*Math.sin(time*.23)+.25*Math.sin(time*.9);WINDU.t.value=time;WINDU.w.value=wind;
  if(fogDirty){fogTex.needsUpdate=true;fogDirty=false;}
  camUpdate();sync3d(dt);syncPiles();syncFx();
@@ -737,13 +794,24 @@ $('pbtns').addEventListener('click',ev=>{const bt=ev.target.closest('button');if
 $('sw').addEventListener('click',()=>{if(!started||over)return;if(SUPC[0]>=1){targeting='sup';placing=null;toast('Superqurol nishonini bosing');lastKey='';}else toast(supName(0)+' zaryadlanmoqda');});
 $('gp').addEventListener('click',()=>{if(!started||over)return;if(charge[0]>=1){targeting='gen';placing=null;toast('Nishonni xaritada bosing');lastKey='';}else toast(pwName(0)+' hali zaryadlanmoqda');});
 $('pause').addEventListener('click',()=>{if(!started||over)return;if(NET){toast('Online o‘yinda pauza yo‘q');return;}paused=!paused;$('pause').textContent=paused?'▶':'II';toast(paused?'Pauza':'Davom');});
-document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{pfac=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));}));
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{pfac=b.dataset.f;setTimeout(()=>{who();save();});document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));}));
 $('cols').innerHTML=COLS.map((c,i)=>`<button data-c="${i}" aria-label="${c.n}" style="background:linear-gradient(135deg,${c.c} 55%,${c.d} 55%)"${i===pcol?' class="on"':''}></button>`).join('');
-$('cols').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b)return;pcol=+b.dataset.c;$('cname').textContent=COLS[pcol].n;for(const x of $('cols').children)x.classList.toggle('on',x===b);});
+$('cols').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b)return;pcol=+b.dataset.c;setTimeout(()=>{who();save();});$('cname').textContent=COLS[pcol].n;for(const x of $('cols').children)x.classList.toggle('on',x===b);});
 $('landck').checked=wantLand;$('landck').addEventListener('change',()=>{wantLand=$('landck').checked;try{localStorage.setItem('vq_land',wantLand?'1':'0');}catch(e){}resize();});
 $('rotb').addEventListener('click',()=>{wantLand=!wantLand;$('landck').checked=wantLand;try{localStorage.setItem('vq_land',wantLand?'1':'0');}catch(e){}if(wantLand)goLand();resize();});
-document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{goLand();newGame(b.dataset.d);}));
-$('again').addEventListener('click',()=>{$('end').hidden=true;$('menu').hidden=false;started=false;});
+let pdiff='norm';
+function save(){try{localStorage.setItem('vq_who',JSON.stringify({n:$('nick').value.trim(),f:pfac,c:pcol,d:pdiff}));}catch(e){}}
+function who(){const n=$('nick').value.trim()||'O‘yinchi';$('whoName').textContent=n;$('whoFac').textContent=FAC[pfac].n+' · '+COLS[pcol].n;$('whoSw').style.background=COLS[pcol].c;}
+function go(name){if(name==='back')name=lastScr||'solo';if(name!=='who')lastScr=name;document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.dataset.scr===name));document.querySelectorAll('.mb').forEach(b=>b.classList.toggle('on',b.dataset.go===name));who();save();if(innerWidth<=700&&name!=='none')setTimeout(()=>{const x=document.querySelector('.scr.on');if(x)x.scrollIntoView({behavior:'smooth',block:'start'});},50);}
+let lastScr='solo';
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));$('editWho').addEventListener('click',()=>go('who'));
+document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{pdiff=b.dataset.d;document.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b));save();}));
+$('startSolo').addEventListener('click',()=>{save();goLand();newGame(pdiff);});
+$('nick').addEventListener('input',()=>{who();save();});
+{try{const w=JSON.parse(localStorage.getItem('vq_who')||'null');if(w){if(w.n)$('nick').value=w.n;if(FAC[w.f])pfac=w.f;if(COLS[w.c])pcol=w.c;if(DIFF[w.d])pdiff=w.d;}}catch(e){}
+ document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f===pfac));document.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x.dataset.d===pdiff));
+ for(const x of $('cols').children)x.classList.toggle('on',+x.dataset.c===pcol);$('cname').textContent=COLS[pcol].n;go(window.innerWidth>700?'solo':'none');}
+$('again').addEventListener('click',()=>{$('end').hidden=true;$('menu').hidden=false;started=false;if(NET&&NET.ws)try{NET.ws.close();}catch(e){}NET=null;});
 
 /* ---------- input ---------- */
 const ptr=new Map();let pan=null,pinch=null,lastTap={id:0,t:0};
