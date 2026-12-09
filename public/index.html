@@ -1165,11 +1165,11 @@ function syncFx(){for(const p of[FIRE,SMOKE,SCARM,BEAM,SHL,RKT,FIREB]){for(const
  trGeo.attributes.position.needsUpdate=true;trGeo.setDrawRange(0,tn*2);}
 
 /* camera */
-const EL=.9;let camD=1000;
+const EL=.74,YAW=.62;let camD=1000;
 const _cv=new THREE.Vector3(),_cd=new THREE.Vector3();
-function camPlace(){camera.position.set(cam.x,Math.sin(EL)*camD,cam.y+Math.cos(EL)*camD);camera.lookAt(cam.x,0,cam.y);camera.updateMatrixWorld();}
+function camPlace(){camera.position.set(cam.x+Math.sin(YAW)*Math.cos(EL)*camD,Math.sin(EL)*camD,cam.y+Math.cos(YAW)*Math.cos(EL)*camD);camera.lookAt(cam.x,0,cam.y);camera.updateMatrixWorld();}
 function viewBox(){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[u,v]of[[-1,-1],[1,-1],[-1,1],[1,1]]){_cv.set(u,v,.5).unproject(camera);_cd.copy(_cv).sub(camera.position).normalize();let t=_cd.y<-.05?-camera.position.y/_cd.y:4000;t=Math.min(t,4000);const x=camera.position.x+_cd.x*t,z=camera.position.z+_cd.z*t;x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);}return[x0,x1,z0,z1];}
-function camFit(){if(!started)return;for(let it=0;it<3;it++){camPlace();const[x0,x1,z0,z1]=viewBox();let dx=0,dz=0;if(x1-x0>=WW)dx=WW/2-(x0+x1)/2;else if(x0<0)dx=-x0;else if(x1>WW)dx=WW-x1;if(z1-z0>=WH)dz=WH/2-(z0+z1)/2;else if(z0<0)dz=-z0;else if(z1>WH)dz=WH-z1;if(Math.abs(dx)<.5&&Math.abs(dz)<.5)break;cam.x+=dx;cam.y+=dz;}}
+function camFit(){if(!started)return;for(let it=0;it<3;it++){camPlace();const[x0,x1,z0,z1]=viewBox();const MG=260;let dx=0,dz=0;if(x1-x0>=WW+2*MG)dx=WW/2-(x0+x1)/2;else if(x0<-MG)dx=-MG-x0;else if(x1>WW+MG)dx=WW+MG-x1;if(z1-z0>=WH+2*MG)dz=WH/2-(z0+z1)/2;else if(z0<-MG)dz=-MG-z0;else if(z1>WH+MG)dz=WH+MG-z1;if(Math.abs(dx)<.5&&Math.abs(dz)<.5)break;cam.x+=dx;cam.y+=dz;}}
 function camUpdate(){camD=1000/cam.z;camFit();camPlace();
  sun.position.set(cam.x-520,1000,cam.y-260);sun.target.position.set(cam.x,0,cam.y+120);
  const k=Math.min(1600,camD*1.05);const c=sun.shadow.camera;if(Math.abs(c.right-k)>40){c.left=-k;c.right=k;c.top=k;c.bottom=-k;c.updateProjectionMatrix();}}
@@ -1299,7 +1299,7 @@ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const L=
  else if(ptr.size===2){const[a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};if(pan)pan.moved=true;}});
 cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const L=loc(e);ptr.set(e.pointerId,L);
  if(ptr.size>=2&&pinch){const[a,b]=[...ptr.values()];cam.z=Math.max(.4,Math.min(2.4,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d));}
- else if(pan){const dx=L.x-pan.sx,dy=L.y-pan.sy;if(Math.hypot(dx,dy)>9)pan.moved=true;if(pan.moved){const k=pxW();cam.x=pan.cx-dx*k;cam.y=pan.cy-dy*k/Math.sin(EL);clampCam();}}});
+ else if(pan){const dx=L.x-pan.sx,dy=L.y-pan.sy;if(Math.hypot(dx,dy)>9)pan.moved=true;if(pan.moved){const k=pxW();const fy=dy*k/Math.sin(EL);cam.x=pan.cx-dx*k*Math.cos(YAW)-Math.sin(YAW)*fy;cam.y=pan.cy+dx*k*Math.sin(YAW)-Math.cos(YAW)*fy;clampCam();}}});
 function ptrUp(e){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;
  if(ptr.size===0){if(pan&&!pan.moved&&e.type==='pointerup'){const L=loc(e);tap(L.x,L.y);}pan=null;}
  else if(ptr.size===1){const[p]=[...ptr.values()];pan={sx:p.x,sy:p.y,cx:cam.x,cy:cam.y,moved:true};}}
