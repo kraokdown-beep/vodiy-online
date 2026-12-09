@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DectaOne">
+<meta name="theme-color" content="#0e1824">
 <title>DectaOne</title>
 <meta name="claude:search" content="DectaOne — telefon uchun 3D real vaqtli strategiya o‘yini (RTS), qorli xaritada 6 shtab bilan, hajmli (2.5D) binolar va minoralar bilan; uch tomon — AQSh, Xitoy, GLA, har birining o‘z texnikasi: rang va tomon tanlash, uch shtab — siz va ikki kompyuter raqib, hamma hammaga qarshi. Egallanadigan neft bazalari. Yashil vodiy xaritasi: ko‘l, daryo, tog‘lar, shamolda tebranuvchi daraxtlar, bulut soyalari. Baza qurish, elektr va ta’minot, askar, tank, vertolyot va qiruvchi samolyot; tuman, sotish va ta’mirlash. Klassik baza-qurish strategiyalari uslubida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +23,8 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#15160f;color:var(--ink);font:15px/1.4 Rubik,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html.tg,html.tg body{height:auto;overflow-y:auto;overscroll-behavior:none}html.tg body{min-height:calc(100vh + 2px)}
+html,body{overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -183,7 +192,7 @@ body.land .mshell{padding:10px 16px;gap:14px}body.land .mnav{gap:8px}body.land .
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const TG=window.Telegram&&window.Telegram.WebApp;if(TG){try{TG.ready();TG.expand();TG.disableVerticalSwipes&&TG.disableVerticalSwipes();TG.setHeaderColor&&TG.setHeaderColor('#23241b');TG.setBackgroundColor&&TG.setBackgroundColor('#15160f');}catch(e){}}
+const TG=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData?window.Telegram.WebApp:null;if(TG){try{TG.ready();TG.expand();TG.disableVerticalSwipes&&TG.disableVerticalSwipes();document.documentElement.classList.add('tg');const keep=()=>{if(window.scrollY<1)window.scrollTo(0,1);};addEventListener('scroll',keep,{passive:true});setTimeout(keep,60);setTimeout(keep,600);TG.setHeaderColor&&TG.setHeaderColor('#23241b');TG.setBackgroundColor&&TG.setBackgroundColor('#15160f');}catch(e){}}
 if(!window.THREE){document.getElementById('menu').querySelector('.sub').textContent='3D kutubxona yuklanmadi — internetni tekshirib, sahifani yangilang.';}
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ov2=$('ov2'),ctx=ov2.getContext('2d');
@@ -826,6 +835,8 @@ cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const L=lo
 function ptrUp(e){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;
  if(ptr.size===0){if(pan&&!pan.moved&&e.type==='pointerup'){const L=loc(e);tap(L.x,L.y);}pan=null;}
  else if(ptr.size===1){const[p]=[...ptr.values()];pan={sx:p.x,sy:p.y,cx:cam.x,cy:cam.y,moved:true};}}
+for(const ev of['touchstart','touchmove'])cv.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('.scr,.card,#pbtns,.cards,.scrl,input'))e.preventDefault();},{passive:false});
 cv.addEventListener('pointerup',ptrUp);cv.addEventListener('pointercancel',ptrUp);
 cv.addEventListener('wheel',e=>{e.preventDefault();cam.z=Math.max(.4,Math.min(2.4,cam.z*(e.deltaY<0?1.1:.9)));},{passive:false});
 function pickS(sx,sy){let best=null,bs=1e9;
@@ -946,6 +957,7 @@ $('startnet').addEventListener('click',()=>{if(!NET||NET.slot!==0||!NET.players|
 if(!netOK())$('onlineNote').textContent='Online o‘yin Telegram bot (server) orqali ochilganda ishlaydi.';
 {const n=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user&&TG.initDataUnsafe.user.first_name;if(n)$('nick').value=n.slice(0,14);}
 
+if('serviceWorker'in navigator&&location.protocol==='https:'&&!TG)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,200));resize();camUpdate();
 /* ---------- loop ---------- */
 let last=performance.now(),acc=0;

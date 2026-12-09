@@ -6,12 +6,18 @@ const fs = require('fs');
 const path = require('path');
 const { WebSocketServer } = require('ws');
 
-const PAGE = path.join(__dirname, 'public', 'index.html');
+const PUB = path.join(__dirname, 'public');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
-  if (req.url.startsWith('/health')) { res.writeHead(200); res.end('ok'); return; }
-  fs.readFile(PAGE, (err, data) => {
+  const url = (req.url || '/').split('?')[0];
+  if (url.startsWith('/health')) { res.writeHead(200); res.end('ok'); return; }
+  let file = url === '/' || url === '/index.html' ? 'index.html' : path.basename(url);
+  const full = path.join(PUB, file);
+  if (!full.startsWith(PUB) || !fs.existsSync(full)) file = 'index.html';
+  fs.readFile(path.join(PUB, file), (err, data) => {
     if (err) { res.writeHead(500); res.end('page missing'); return; }
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    const ext = path.extname(file);
+    res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': ext === '.png' ? 'public, max-age=86400' : 'no-cache', ...(file === 'sw.js' ? { 'Service-Worker-Allowed': '/' } : {}) });
     res.end(data);
   });
 });
