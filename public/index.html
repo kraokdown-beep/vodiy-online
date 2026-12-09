@@ -198,7 +198,7 @@ body.land .mshell{padding:10px 16px;gap:14px}body.land .mnav{gap:8px}body.land .
 .mhead{text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
 .mm{background:linear-gradient(180deg,rgba(8,14,24,.6) 0,rgba(8,14,24,.15) 30%,rgba(8,14,24,0) 60%,rgba(8,14,24,.7) 100%)}
 .pm{padding:0;display:block;color:#f3ead8;font-family:Rubik,sans-serif;background:linear-gradient(90deg,rgba(14,10,6,.78) 0,rgba(14,10,6,.45) 30%,rgba(14,10,6,0) 55%),linear-gradient(0deg,rgba(20,12,4,.55),rgba(255,170,80,.08) 60%,rgba(255,190,120,.12));overflow:hidden}
-.pmlogo{position:absolute;left:max(28px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));font-family:Cinzel,serif;font-weight:800;font-size:clamp(24px,4.4vw,40px);letter-spacing:4px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7)}.pmlogo span{color:#e8b54a}.pmlogo small{display:block;font-size:11px;letter-spacing:6px;color:#d9c59a;margin-top:-2px;text-transform:uppercase}
+.pmlogo{position:absolute;left:max(28px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));font-family:Cinzel,serif;font-weight:800;font-size:clamp(24px,4.4vw,40px);letter-spacing:4px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7)}.pmlogo img{display:block;width:clamp(200px,30vw,330px);height:auto;filter:drop-shadow(0 3px 10px rgba(0,0,0,.75))}.pmlogo small{text-align:center;margin-top:-4px}.pmlogo small{display:block;font-size:11px;letter-spacing:6px;color:#d9c59a;margin-top:-2px;text-transform:uppercase}
 .pmnote{position:absolute;right:max(24px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));text-align:right;text-shadow:0 1px 6px #000}.pmnote small{display:block;font-size:12px;color:#ddd}.pmnote b{font-family:Cinzel,serif;color:#9fd0ff;font-size:15px}
 .pml{position:absolute;left:max(28px,env(safe-area-inset-left));bottom:calc(46px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;width:min(270px,38vw)}
 .pml button{position:relative;text-align:left;border:0;background:none;color:#f5efe2;font-family:Cinzel,serif;font-weight:600;font-size:clamp(14px,2.1vw,18px);padding:7px 14px;min-height:40px;text-shadow:0 1px 4px #000}
@@ -220,12 +220,12 @@ body.land .mshell{padding:10px 16px;gap:14px}body.land .mnav{gap:8px}body.land .
 .prof{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.prof input{width:150px}.sw{display:flex;gap:6px;flex-wrap:wrap}.sw button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.4)}.sw button.on{border-color:#fff;box-shadow:0 0 0 2px #d8a33a}
 .pmbar{position:absolute;left:0;right:0;bottom:0;height:calc(40px + env(safe-area-inset-bottom));padding:0 max(24px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(28px,env(safe-area-inset-left));display:flex;align-items:center;gap:22px;background:rgba(10,7,4,.72);font-size:13px;color:#d9ceb6}.pmbar span{display:flex;align-items:center;gap:7px}.pmbar #whoSw{width:14px;height:14px;border-radius:50%;border:1px solid #fff}.pmbar .ver{margin-left:auto;font-family:Cinzel,serif;color:#9d916f}
 .tgl{display:flex;gap:8px;align-items:center;margin-bottom:8px}.tgl input{width:20px;height:20px}
-@media(max-height:430px){.pml button{min-height:34px;padding:5px 12px}.pmlogo{font-size:24px}.pmnote{display:none}.pmp{top:56px}.pp{padding:10px 14px}.pp[data-pp=cmd] h3{display:none}.bn svg{height:min(42vh,165px)}}
+@media(max-height:430px){.pml button{min-height:34px;padding:5px 12px}.pmlogo img{width:min(30vw,250px)}.pmnote{display:none}.pmp{top:56px}.pp{padding:10px 14px}.pp[data-pp=cmd] h3{display:none}.bn svg{height:min(42vh,165px)}}
 
 #end h1{text-align:center}#end p{text-align:center;color:var(--mut)}
 </style>
 <div id="menu" class="ov pm">
- <div class="pmlogo">DECTA<span>ONE</span><small>qorli front</small></div>
+ <div class="pmlogo"><img src="logo.png" alt="DectaOne"><small>qorli front</small></div>
  <div class="pmnote" id="pmnote"><small>Yangi imkoniyat</small><b>Online jang · 2–6 kishi</b></div>
  <nav class="pml" id="pml">
   <button data-p="solo">Jangni boshlash</button>
