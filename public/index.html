@@ -11,7 +11,7 @@
 <title>DectaOne</title>
 <meta name="claude:search" content="DectaOne — telefon uchun 3D real vaqtli strategiya o‘yini (RTS), qorli xaritada 6 shtab bilan, hajmli (2.5D) binolar va minoralar bilan; uch tomon — AQSh, Xitoy, GLA, har birining o‘z texnikasi: rang va tomon tanlash, uch shtab — siz va ikki kompyuter raqib, hamma hammaga qarshi. Egallanadigan neft bazalari. Yashil vodiy xaritasi: ko‘l, daryo, tog‘lar, shamolda tebranuvchi daraxtlar, bulut soyalari. Baza qurish, elektr va ta’minot, askar, tank, vertolyot va qiruvchi samolyot; tuman, sotish va ta’mirlash. Klassik baza-qurish strategiyalari uslubida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Orbitron:wght@600;800;900&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Cinzel:wght@600;800&family=Orbitron:wght@600;800;900&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: harbiy, qisqa buyruqlar, o‘yin shkafi kabi qattiq korpus
    IDEA: qo‘mondonning dala planshet-xaritasi yashil vodiy ustida
@@ -197,30 +197,57 @@ body.land .mshell{padding:10px 16px;gap:14px}body.land .mnav{gap:8px}body.land .
 .cd:not(.sel) .tx,.cd:not(.sel) .ex{display:none}
 .mhead{text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
 .mm{background:linear-gradient(180deg,rgba(8,14,24,.6) 0,rgba(8,14,24,.15) 30%,rgba(8,14,24,0) 60%,rgba(8,14,24,.7) 100%)}
+.pm{padding:0;display:block;color:#f3ead8;font-family:Rubik,sans-serif;background:linear-gradient(90deg,rgba(14,10,6,.78) 0,rgba(14,10,6,.45) 30%,rgba(14,10,6,0) 55%),linear-gradient(0deg,rgba(20,12,4,.55),rgba(255,170,80,.08) 60%,rgba(255,190,120,.12));overflow:hidden}
+.pmlogo{position:absolute;left:max(28px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));font-family:Cinzel,serif;font-weight:800;font-size:clamp(24px,4.4vw,40px);letter-spacing:4px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7)}.pmlogo span{color:#e8b54a}.pmlogo small{display:block;font-size:11px;letter-spacing:6px;color:#d9c59a;margin-top:-2px;text-transform:uppercase}
+.pmnote{position:absolute;right:max(24px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));text-align:right;text-shadow:0 1px 6px #000}.pmnote small{display:block;font-size:12px;color:#ddd}.pmnote b{font-family:Cinzel,serif;color:#9fd0ff;font-size:15px}
+.pml{position:absolute;left:max(28px,env(safe-area-inset-left));bottom:calc(46px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;width:min(270px,38vw)}
+.pml button{position:relative;text-align:left;border:0;background:none;color:#f5efe2;font-family:Cinzel,serif;font-weight:600;font-size:clamp(14px,2.1vw,18px);padding:7px 14px;min-height:40px;text-shadow:0 1px 4px #000}
+.pml button.on{color:#1d1406;text-shadow:none;background:linear-gradient(90deg,#f0c766,#d8a33a 75%,rgba(216,163,58,0));clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}
+.pml button.on::after{content:"";position:absolute;right:6%;top:-2px;bottom:-2px;width:2px;background:#fff6d8;transform:skewX(-20deg)}
+.pmp{position:absolute;left:calc(max(28px,env(safe-area-inset-left)) + min(270px,38vw) + 24px);right:max(24px,env(safe-area-inset-right));bottom:calc(46px + env(safe-area-inset-bottom));top:70px;display:flex;align-items:flex-end;pointer-events:none}
+.pp{display:none;pointer-events:auto;max-width:440px;width:100%;background:linear-gradient(180deg,rgba(18,13,8,.82),rgba(18,13,8,.7));border-left:2px solid #d8a33a;padding:14px 18px;max-height:100%;overflow:auto}.pp.on{display:block}
+.pp h3{font-family:Cinzel,serif;font-weight:800;margin:0 0 8px;color:#f0c766;letter-spacing:1px;font-size:17px}.pp p{margin:0 0 8px;font-size:13.5px;line-height:1.45;color:#e8dfcc}.pp .hint{font-size:12px;color:#b8ab90}
+.rows{display:grid;gap:4px;margin-bottom:10px}.rows button{display:flex;align-items:baseline;gap:10px;text-align:left;background:rgba(255,255,255,.04);border:1px solid transparent;color:#f3ead8;padding:8px 10px;min-height:44px}.rows button b{font-family:Cinzel,serif;font-size:15px;min-width:64px}.rows button small{color:#bfb39a;font-size:12px;flex:1}.rows button i{font-style:normal;color:#f0c766;font-size:12px}.rows button.on{border-color:#d8a33a;background:rgba(216,163,58,.15)}
+.gold{min-height:44px;padding:0 26px;border:0;background:linear-gradient(90deg,#f0c766,#d8a33a);color:#1d1406;font-family:Cinzel,serif;font-weight:800;font-size:15px;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.ghost{min-height:44px;padding:0 18px;border:1px solid #d8a33a;background:none;color:#f0c766;font-family:Cinzel,serif;font-weight:700}
+.jr{display:flex;gap:8px;margin:10px 0 4px}.jr input,.prof input{min-height:44px;background:rgba(0,0,0,.45);border:1px solid rgba(216,163,58,.5);color:#fff;font:16px Rubik,sans-serif;padding:0 10px;width:120px}.jr input{font-family:Cinzel,serif;letter-spacing:6px;font-size:20px;text-align:center}
+.bns{display:flex;gap:10px;justify-content:center;margin:4px 0 10px}
+.bn{flex:1;max-width:120px;border:0;background:none;color:#f3ead8;padding:0;display:flex;flex-direction:column;align-items:center;transition:transform .25s,filter .25s;filter:brightness(.6) saturate(.7);transform-origin:top center}
+.bn svg{width:100%;height:clamp(120px,32vh,220px);filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));animation:sway 4s ease-in-out infinite;transform-origin:top center}.bn:nth-child(2) svg{animation-delay:-1.3s}.bn:nth-child(3) svg{animation-delay:-2.6s}
+@keyframes sway{0%,100%{transform:skewX(0)}50%{transform:skewX(1.6deg)}}
+.bn b{font-family:Cinzel,serif;font-size:15px;margin-top:4px}.bn small{font-size:11px;color:#bfb39a}
+.bn.on{filter:none;transform:translateY(4px)}.bn.on b{color:#f0c766}
+.prof{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.prof input{width:150px}.sw{display:flex;gap:6px;flex-wrap:wrap}.sw button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.4)}.sw button.on{border-color:#fff;box-shadow:0 0 0 2px #d8a33a}
+.pmbar{position:absolute;left:0;right:0;bottom:0;height:calc(40px + env(safe-area-inset-bottom));padding:0 max(24px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(28px,env(safe-area-inset-left));display:flex;align-items:center;gap:22px;background:rgba(10,7,4,.72);font-size:13px;color:#d9ceb6}.pmbar span{display:flex;align-items:center;gap:7px}.pmbar #whoSw{width:14px;height:14px;border-radius:50%;border:1px solid #fff}.pmbar .ver{margin-left:auto;font-family:Cinzel,serif;color:#9d916f}
+.tgl{display:flex;gap:8px;align-items:center;margin-bottom:8px}.tgl input{width:20px;height:20px}
+@media(max-height:430px){.pml button{min-height:34px;padding:5px 12px}.pmlogo{font-size:24px}.pmnote{display:none}.pmp{top:56px}.pp{padding:10px 14px}.pp[data-pp=cmd] h3{display:none}.bn svg{height:min(42vh,165px)}}
+
 #end h1{text-align:center}#end p{text-align:center;color:var(--mut)}
 </style>
-<div id="menu" class="ov mm">
- <div class="mtop">
-  <button class="mic" id="mset" aria-label="Sozlamalar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
-  <div class="mlogo"><b>DECTA<span>ONE</span></b></div>
-  <div class="mstat"><span><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#f4bf4a" d="M7 3h10v3h3v2a5 5 0 0 1-5 5 5 5 0 0 1-2 1.7V17h3v3H8v-3h3v-2.3A5 5 0 0 1 9 13a5 5 0 0 1-5-5V6h3zm-1 5a3 3 0 0 0 1.5 2.6V8zm12 0h-1.5v2.6A3 3 0 0 0 18 8z"/></svg><b id="stW">0</b><small>g‘alaba</small></span><span><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#38c8ff" d="M4 3l7 7-1.5 1.5L3 5V3zm16 0v2l-6.5 6.5L12 10l7-7zM6 14l2 2-3 3 1 1-1.5 1.5L2 19l1.5-1.5 1 1zm12 0l3 3 1.5 1.5L20 21l-1.5-1.5 1-1-3-3zM12 11.5l7.5 7.5-1.5 1.5L10.5 13z"/></svg><b id="stG">0</b><small>jang</small></span></div>
- </div>
- <h2 class="mhead" id="mhead">YAKKA O‘YIN</h2>
- <div class="cards scrl" id="cards"></div>
- <svg class="pines" viewBox="0 0 1300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 120 L2.0 80 L24 120Z"/><path d="M17 120 L45.5 51 L74 120Z"/><path d="M54 120 L89.0 22 L124 120Z"/><path d="M91 120 L117.5 53 L144 120Z"/><path d="M128 120 L161.0 24 L194 120Z"/><path d="M165 120 L189.5 55 L214 120Z"/><path d="M202 120 L233.0 26 L264 120Z"/><path d="M239 120 L261.5 57 L284 120Z"/><path d="M276 120 L305.0 28 L334 120Z"/><path d="M313 120 L348.5 59 L384 120Z"/><path d="M350 120 L377.0 30 L404 120Z"/><path d="M387 120 L420.5 61 L454 120Z"/><path d="M424 120 L449.0 32 L474 120Z"/><path d="M461 120 L492.5 63 L524 120Z"/><path d="M498 120 L521.0 34 L544 120Z"/><path d="M535 120 L564.5 65 L594 120Z"/><path d="M572 120 L608.0 36 L644 120Z"/><path d="M609 120 L636.5 67 L664 120Z"/><path d="M646 120 L680.0 38 L714 120Z"/><path d="M683 120 L708.5 69 L734 120Z"/><path d="M720 120 L752.0 40 L784 120Z"/><path d="M757 120 L780.5 71 L804 120Z"/><path d="M794 120 L824.0 42 L854 120Z"/><path d="M831 120 L867.5 73 L904 120Z"/><path d="M868 120 L896.0 44 L924 120Z"/><path d="M905 120 L939.5 75 L974 120Z"/><path d="M942 120 L968.0 46 L994 120Z"/><path d="M979 120 L1011.5 77 L1044 120Z"/><path d="M1016 120 L1040.0 48 L1064 120Z"/><path d="M1053 120 L1083.5 79 L1114 120Z"/><path d="M1090 120 L1112.0 50 L1134 120Z"/><path d="M1127 120 L1155.5 21 L1184 120Z"/><path d="M1164 120 L1199.0 52 L1234 120Z"/><path d="M1201 120 L1227.5 23 L1254 120Z"/><path d="M1238 120 L1271.0 54 L1304 120Z"/><path d="M1275 120 L1299.5 25 L1324 120Z"/></svg>
- <nav class="mtabs">
-  <button class="mic mwho" id="mwho" aria-label="Qo‘mondon"><i id="whoSw"></i></button>
-  <button class="tb" data-tab="solo">YAKKA O‘YIN</button>
-  <button class="tb" data-tab="online">ONLINE</button>
-  <button class="tb" data-tab="cmd">QO‘MONDON</button>
-  <button class="tb" data-tab="help">QO‘LLANMA</button>
+<div id="menu" class="ov pm">
+ <div class="pmlogo">DECTA<span>ONE</span><small>qorli front</small></div>
+ <div class="pmnote" id="pmnote"><small>Yangi imkoniyat</small><b>Online jang · 2–6 kishi</b></div>
+ <nav class="pml" id="pml">
+  <button data-p="solo">Jangni boshlash</button>
+  <button data-p="online">Online</button>
+  <button data-p="cmd">Qo‘mondon</button>
+  <button data-p="help">Qo‘llanma</button>
+  <button data-p="set">Sozlamalar</button>
  </nav>
- <div class="sheet" id="sheet" hidden><div class="shc"><h3>SOZLAMALAR</h3>
-  <label class="tgl"><input type="checkbox" id="landck" checked> Yotiq ekranda o‘ynash</label>
-  <p class="hint">Telefonga ilova qilib o‘rnatish: Safari’da ushbu sahifani oching → Ulashish → «Ekranga qo‘shish».</p>
-  <p class="hint">DectaOne · test versiya 11</p>
-  <button class="big" id="shClose">YOPISH</button></div></div>
- <div hidden><input id="nick"><input id="rcode"><button id="mkroom"></button><button id="joinroom"></button><p id="onlineNote"></p></div>
+ <section class="pmp" id="pmp">
+  <div class="pp" data-pp="solo"><h3>Qiyinlik</h3>
+   <div class="rows" id="dlist"><button data-d="easy"><b>Oson</b><small>Mashq maydoni</small><i></i></button><button data-d="norm"><b>O‘rta</b><small>5 raqib, hamma hammaga qarshi</small><i></i></button><button data-d="hard"><b>Qiyin</b><small>Raqiblar boy va tez</small><i></i></button></div>
+   <button class="gold" id="goSolo">Jangga kirish</button></div>
+  <div class="pp" data-pp="online"><h3>Online jang</h3><p>Bir kishi xona ochadi, qolganlar 4 xonali kodni kiritadi.</p>
+   <button class="gold" id="mkroom">Xona ochish</button>
+   <div class="jr"><input id="rcode" inputmode="numeric" maxlength="4" placeholder="Kod"><button class="ghost" id="joinroom">Kirish</button></div><p class="hint" id="onlineNote"></p></div>
+  <div class="pp" data-pp="cmd"><h3>Qaysi tomonga xizmat qilasiz?</h3>
+   <div class="bns"><button class="bn" data-f="usa"><svg viewBox="0 0 100 160" preserveAspectRatio="none"><defs><linearGradient id="fsusa" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".2" stop-color="#fff" stop-opacity=".08"/><stop offset=".5" stop-color="#000" stop-opacity=".15"/><stop offset=".78" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><path d="M2 2h96v126L50 158 2 128z" fill="#e9eef5"/><path d="M7 2h86v123L50 151 7 125z" fill="#1d3f7a"/><path d="M11 2v121l39 24 39-24V2" fill="none" stroke="#e9eef5" stroke-width="1.2" stroke-dasharray="3 2" opacity=".7"/><g transform="translate(0 22)"><path d="M50 30l6.5 13.2 14.5 2.1-10.5 10.2 2.5 14.5L50 63.2 37 70l2.5-14.5L29 45.3l14.5-2.1z" fill="#e9eef5"/><path d="M14 86q36-14 72 0M14 96q36-14 72 0" stroke="#e9eef5" stroke-width="4" fill="none"/></g><path d="M2 2h96v126L50 158 2 128z" fill="url(#fsusa)"/></svg><b>AQSh</b><small>texnologiya</small></button><button class="bn" data-f="china"><svg viewBox="0 0 100 160" preserveAspectRatio="none"><defs><linearGradient id="fschina" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".2" stop-color="#fff" stop-opacity=".08"/><stop offset=".5" stop-color="#000" stop-opacity=".15"/><stop offset=".78" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><path d="M2 2h96v126L50 158 2 128z" fill="#f2c14e"/><path d="M7 2h86v123L50 151 7 125z" fill="#9e1b1b"/><path d="M11 2v121l39 24 39-24V2" fill="none" stroke="#f2c14e" stroke-width="1.2" stroke-dasharray="3 2" opacity=".7"/><g transform="translate(0 22)"><path d="M50 24l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f2c14e"/><circle cx="50" cy="48" r="32" fill="none" stroke="#f2c14e" stroke-width="3" stroke-dasharray="6 5"/><path d="M28 96h44" stroke="#f2c14e" stroke-width="4"/></g><path d="M2 2h96v126L50 158 2 128z" fill="url(#fschina)"/></svg><b>Xitoy</b><small>to‘da kuchi</small></button><button class="bn" data-f="gla"><svg viewBox="0 0 100 160" preserveAspectRatio="none"><defs><linearGradient id="fsgla" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".2" stop-color="#fff" stop-opacity=".08"/><stop offset=".5" stop-color="#000" stop-opacity=".15"/><stop offset=".78" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><path d="M2 2h96v126L50 158 2 128z" fill="#c9a66b"/><path d="M7 2h86v123L50 151 7 125z" fill="#2a2620"/><path d="M11 2v121l39 24 39-24V2" fill="none" stroke="#c9a66b" stroke-width="1.2" stroke-dasharray="3 2" opacity=".7"/><g transform="translate(0 22)"><path d="M50 22v62M38 34l12-12 12 12" stroke="#c9a66b" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M30 60l40 22M70 60L30 82" stroke="#c9a66b" stroke-width="5"/><circle cx="50" cy="94" r="4" fill="#c9a66b"/></g><path d="M2 2h96v126L50 158 2 128z" fill="url(#fsgla)"/></svg><b>GLA</b><small>partizanlar</small></button></div>
+   <div class="prof"><input id="nick" maxlength="14" placeholder="Ismingiz"><div class="sw" id="swc"></div></div></div>
+  <div class="pp" data-pp="help"><h3>Qo‘llanma</h3><p><b>Pul.</b> Buldozer bilan Ta’minot markazi quring — yuk mashinalari qutilardan pul tashiydi.</p><p><b>Neft.</b> Neft bazasiga askar yuborib egallang.</p><p><b>Boshqaruv.</b> Birlikni bosing → xaritaga bosing. Ikki marta bosish — shu turdagi hammasi.</p><p><b>Xarita.</b> Ochilmagan joylar qorong‘i — u yerga razvedka yuboring.</p></div>
+  <div class="pp" data-pp="set"><h3>Sozlamalar</h3><label class="tgl"><input type="checkbox" id="landck" checked> Yotiq ekranda o‘ynash</label><p class="hint">Telefonga o‘rnatish: Safari → Ulashish → «Ekranga qo‘shish».</p></div>
+ </section>
+ <div class="pmbar"><span><i id="whoSw"></i><b id="whoN">Qo‘mondon</b></span><span class="pmst">🏆 <b id="stW">0</b> g‘alaba · ⚔ <b id="stG">0</b> jang</span><span class="ver">DectaOne · v12</span></div>
 </div>
 <div id="lobby" class="ov" hidden><div class="card"><h1>Xona <span id="lobbyCode">····</span></h1><p id="lobbyMsg" class="sub"></p><div id="lobbyList"></div><button class="big" id="startnet" hidden>Jangni boshlash</button><button class="big alt2" id="leavenet">Chiqish</button></div></div>
 <div id="end" class="ov" hidden><div class="card"><h1 id="endT">G‘alaba!</h1><p id="endP"></p><button class="big" id="again">Qayta o‘ynash</button></div></div>
@@ -363,7 +390,7 @@ function fogUpdate(){vis.fill(0);
  for(const e of ents){if(e.team!==0)continue;const sr=e.isB?e.r+170:e.d.jet?260:e.d.air?230:e.d.wpn?e.d.wpn.rng+70:150;
   const c0=Math.max(0,(e.x-sr)/FS|0),c1=Math.min(FC-1,(e.x+sr)/FS|0),r0=Math.max(0,(e.y-sr)/FS|0),r1=Math.min(FR-1,(e.y+sr)/FS|0);
   for(let rr=r0;rr<=r1;rr++)for(let cc=c0;cc<=c1;cc++){const dx=cc*FS+FS/2-e.x,dy=rr*FS+FS/2-e.y;if(dx*dx+dy*dy<sr*sr){vis[rr*FC+cc]=1;seen[rr*FC+cc]=1;}}}
- const d=fimg.data;for(let i=0;i<FC*FR;i++){d[i*4]=26;d[i*4+1]=34;d[i*4+2]=48;d[i*4+3]=vis[i]?0:seen[i]?85:205;}fctx.putImageData(fimg,0,0);fogDirty=true;}
+ const d=fimg.data;for(let i=0;i<FC*FR;i++){d[i*4]=6;d[i*4+1]=9;d[i*4+2]=15;d[i*4+3]=vis[i]?0:seen[i]?110:250;}fctx.putImageData(fimg,0,0);fogDirty=true;}
 const cell=e=>Math.min(FR-1,Math.max(0,e.y/FS|0))*FC+Math.min(FC-1,Math.max(0,e.x/FS|0));
 const shown=e=>e.team===0||(e.isB?seen[cell(e)]:vis[cell(e)]);
 
@@ -713,10 +740,10 @@ function sync3d(dt){const seenIds=new Set();
   else{o.root.rotation.y=-e.ang;if(e.d.jet)o.root.rotation.x=(e.bank||0)*.7;if(o.tur)o.tur.rotation.y=-(e.ta-e.ang);for(const r of o.rots)r.m.rotation.y+=dt*(r.r.rev?-30:30)*(r.r.tail?0:1),r.r.tail&&(r.m.rotation.z+=dt*40);}}
  for(const[id,o]of M3)if(!seenIds.has(id)&&!ents.some(e=>e.id===id)){scene.remove(o.root);M3.delete(id);}
  oils.forEach((oi,i)=>{let o=oilM[i];const md=oilModel(oi);if(!o||o.md!==md){if(o)scene.remove(o.root);const root=new THREE.Group(),b=new THREE.Mesh(md.geo,VMAT),t=new THREE.Mesh(md.tur,VMAT);b.castShadow=t.castShadow=true;b.receiveShadow=true;t.position.set(-6,24,0);root.add(b,t);root.position.set(oi.x,0,oi.y);scene.add(root);o=oilM[i]={root,t,md};}
-  o.t.rotation.z=Math.sin(time*2.2+oi.x)*.35*(oi.owner>=0?1:.15);});}
+  o.root.visible=!started||!!seen[cell(oi)];o.t.rotation.z=Math.sin(time*2.2+oi.x)*.35*(oi.owner>=0?1:.15);});}
 /* supply piles */
 const crateGeo=(()=>{const g=G();g.box(12,12,12,0,0,0,'#b98d4c');g.box(12.4,1.4,12.4,0,6,0,'#7a5a2c');g.box(5,1,12.6,0,12,0,'#ffffff');return g.build();})();
-const pileM=[];function syncPiles(){piles.forEach((p,i)=>{let arr=pileM[i];if(!arr){arr=pileM[i]=[];for(let k=0;k<8;k++){const m=new THREE.Mesh(crateGeo,VMAT);m.castShadow=true;m.position.set(p.x-14+(k%3)*14,k>5?12:0,p.y-14+((k/3)|0)*14);if(k>5)m.position.set(p.x-7+(k-6)*14,12,p.y-7);m.rotation.y=k*.3;scene.add(m);arr.push(m);}}const n=Math.ceil(Math.min(8,p.amt/6250));arr.forEach((m,k)=>m.visible=k<n);});}
+const pileM=[];function syncPiles(){piles.forEach((p,i)=>{let arr=pileM[i];if(!arr){arr=pileM[i]=[];for(let k=0;k<8;k++){const m=new THREE.Mesh(crateGeo,VMAT);m.castShadow=true;m.position.set(p.x-14+(k%3)*14,k>5?12:0,p.y-14+((k/3)|0)*14);if(k>5)m.position.set(p.x-7+(k-6)*14,12,p.y-7);m.rotation.y=k*.3;scene.add(m);arr.push(m);}}const n=Math.ceil(Math.min(8,p.amt/6250)),sv=!started||!!seen[cell(p)];arr.forEach((m,k)=>m.visible=sv&&k<n);});}
 
 /* projectiles, tracers, sprites */
 function radTex(stops){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
@@ -753,7 +780,11 @@ function syncFx(){for(const p of[FIRE,SMOKE,SCARM,BEAM,SHL,RKT,FIREB]){for(const
 
 /* camera */
 const EL=.9;let camD=1000;
-function camUpdate(){camD=1000/cam.z;camera.position.set(cam.x,Math.sin(EL)*camD,cam.y+Math.cos(EL)*camD);camera.lookAt(cam.x,0,cam.y);
+const _cv=new THREE.Vector3(),_cd=new THREE.Vector3();
+function camPlace(){camera.position.set(cam.x,Math.sin(EL)*camD,cam.y+Math.cos(EL)*camD);camera.lookAt(cam.x,0,cam.y);camera.updateMatrixWorld();}
+function viewBox(){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[u,v]of[[-1,-1],[1,-1],[-1,1],[1,1]]){_cv.set(u,v,.5).unproject(camera);_cd.copy(_cv).sub(camera.position).normalize();let t=_cd.y<-.05?-camera.position.y/_cd.y:4000;t=Math.min(t,4000);const x=camera.position.x+_cd.x*t,z=camera.position.z+_cd.z*t;x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);}return[x0,x1,z0,z1];}
+function camFit(){if(!started)return;for(let it=0;it<3;it++){camPlace();const[x0,x1,z0,z1]=viewBox();let dx=0,dz=0;if(x1-x0>=WW)dx=WW/2-(x0+x1)/2;else if(x0<0)dx=-x0;else if(x1>WW)dx=WW-x1;if(z1-z0>=WH)dz=WH/2-(z0+z1)/2;else if(z0<0)dz=-z0;else if(z1>WH)dz=WH-z1;if(Math.abs(dx)<.5&&Math.abs(dz)<.5)break;cam.x+=dx;cam.y+=dz;}}
+function camUpdate(){camD=1000/cam.z;camFit();camPlace();
  sun.position.set(cam.x-520,1000,cam.y-260);sun.target.position.set(cam.x,0,cam.y+120);
  const k=Math.min(1600,camD*1.05);const c=sun.shadow.camera;if(Math.abs(c.right-k)>40){c.left=-k;c.right=k;c.top=k;c.bottom=-k;c.updateProjectionMatrix();}}
 function centerOn(x,y){cam.x=x;cam.y=y;clampCam();}
@@ -780,7 +811,7 @@ function drawOverlay(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,VW,VH
   if(e.rep){ctx.strokeStyle='#7bd36a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-6,y-10);ctx.lineTo(x+6,y-10);ctx.moveTo(x,y-16);ctx.lineTo(x,y-4);ctx.stroke();}
   if(!e.isB&&e.kills>=3){ctx.strokeStyle='#ffd24a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-5,y-8);ctx.lineTo(x,y-4);ctx.lineTo(x+5,y-8);ctx.stroke();}}
  ctx.textAlign='center';ctx.font='600 11px Rubik,sans-serif';
- for(const o of oils){const[x,y,ok]=PJ(o.x,0,o.y);if(!ok)continue;const s=o.owner>=0?'Neft · '+TNAME[o.owner]:'Neft bazasi';ctx.fillStyle='rgba(20,25,35,.65)';const tw=ctx.measureText(s).width;ctx.fillRect(x-tw/2-5,y+22,tw+10,16);ctx.fillStyle='#fff';ctx.fillText(s,x,y+34);
+ for(const o of oils){if(!seen[cell(o)])continue;const[x,y,ok]=PJ(o.x,0,o.y);if(!ok)continue;const s=o.owner>=0?'Neft · '+TNAME[o.owner]:'Neft bazasi';ctx.fillStyle='rgba(20,25,35,.65)';const tw=ctx.measureText(s).width;ctx.fillRect(x-tw/2-5,y+22,tw+10,16);ctx.fillStyle='#fff';ctx.fillText(s,x,y+34);
   if(o.cp>0){ctx.fillStyle='#000b';ctx.fillRect(x-24,y+40,48,5);ctx.fillStyle=TEAM[o.ct]||'#fff';ctx.fillRect(x-24,y+40,48*o.cp,5);}}
 
  ctx.font='800 14px Rubik,sans-serif';for(const f of fx)if(f.k==='txt'){const a=f.t/f.m,[x,y,ok]=PJ(f.x,30+(1-a)*40,f.y);if(!ok)continue;ctx.fillStyle=`rgba(10,30,10,${a})`;ctx.fillText(f.s,x+1,y+1);ctx.fillStyle=`rgba(150,255,110,${a})`;ctx.fillText(f.s,x,y);}
@@ -793,7 +824,14 @@ function drawOverlay(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,VW,VH
  ctx.strokeStyle='#4a4c38';ctx.lineWidth=2;ctx.strokeRect(m.x-2,m.y-2,m.w+4,m.h+4);
  const vg=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.35,VW/2,VH/2,Math.max(VW,VH)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,30,45,.28)');ctx.fillStyle=vg;ctx.fillRect(0,0,VW,VH);}
 
-function draw(dt=0){fogMesh.visible=started;if(draw.m!==!started){draw.m=!started;document.body.classList.toggle('inmenu',!started);}if(!started){const tt=performance.now()/1000;cam.z=.85;cam.x=CX+Math.cos(tt*.035)*900;cam.y=CY+Math.sin(tt*.035)*900;camUpdate();WINDU.t.value=tt;WINDU.w.value=1;
+const FOGU={value:0};
+function fogPatch(m){if(!m||m.__fog||m===fogMesh.material||!/Mesh(Lambert|Standard|Phong|Basic)Material/.test(m.type))return;m.__fog=1;const prev=m.onBeforeCompile;
+ m.onBeforeCompile=function(sh,r){if(prev)prev.call(this,sh,r);sh.uniforms.fogMap={value:fogTex};sh.uniforms.fogOn=FOGU;
+  sh.vertexShader='varying vec2 vFogW;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 fgw=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nfgw=instanceMatrix*fgw;\n#endif\nvFogW=(modelMatrix*fgw).xz;');
+  sh.fragmentShader='varying vec2 vFogW;uniform sampler2D fogMap;uniform float fogOn;\n'+sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\nfloat fga=texture2D(fogMap,vec2(vFogW.x/'+WW+'.,1.-vFogW.y/'+WH+'.)).a*fogOn;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.024,.035,.06),fga);');};
+ const pk=prev?String(prev):'';m.customProgramCacheKey=()=>'fog'+pk;m.needsUpdate=true;}
+let fogScanT=0;function fogScan(){scene.traverse(o=>{if(o.isMesh&&o!==fogMesh){if(Array.isArray(o.material))o.material.forEach(fogPatch);else fogPatch(o.material);}});}
+function draw(dt=0){fogMesh.visible=started;FOGU.value=started?1:0;if(started&&(fogScanT-=dt)<=0){fogScanT=1;fogScan();}if(draw.m!==!started){draw.m=!started;document.body.classList.toggle('inmenu',!started);}if(!started){const tt=performance.now()/1000;cam.z=.85;cam.x=CX+Math.cos(tt*.035)*900;cam.y=CY+Math.sin(tt*.035)*900;camUpdate();WINDU.t.value=tt;WINDU.w.value=1;
   const sp=snowGeo.attributes.position.array;for(let i=0;i<SNOWN;i++){sp[i*3+1]-=dt*(40+(i%7)*6);sp[i*3]+=dt*30;if(sp[i*3+1]<0){sp[i*3+1]=650;sp[i*3]=(Math.random()-.5)*2000;}if(sp[i*3]>1000)sp[i*3]-=2000;}snowGeo.attributes.position.needsUpdate=true;snowPts.position.set(cam.x,0,cam.y);
   if(piles)syncPiles();R3.render(scene,camera);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,ov2.width,ov2.height);return;}
  const wind=.75+.5*Math.sin(time*.23)+.25*Math.sin(time*.9);WINDU.t.value=time;WINDU.w.value=wind;
@@ -844,46 +882,26 @@ $('gp').addEventListener('click',()=>{if(!started||over)return;if(charge[0]>=1){
 $('pause').addEventListener('click',()=>{if(!started||over)return;if(NET){toast('Online o‘yinda pauza yo‘q');return;}paused=!paused;$('pause').textContent=paused?'▶':'II';toast(paused?'Pauza':'Davom');});
 $('landck').checked=wantLand;$('landck').addEventListener('change',()=>{wantLand=$('landck').checked;try{localStorage.setItem('vq_land',wantLand?'1':'0');}catch(e){}resize();});
 $('rotb').addEventListener('click',()=>{wantLand=!wantLand;$('landck').checked=wantLand;try{localStorage.setItem('vq_land',wantLand?'1':'0');}catch(e){}if(wantLand)goLand();resize();});
-let pdiff='norm',tab='solo',csel={},ARTS=[],curDiff='norm';
+let pdiff='norm',tab='solo',curDiff='norm';
 const ST=(()=>{try{return JSON.parse(localStorage.getItem('dc_stats')||'{}')}catch(e){return{}}})();
 function stat(k){return ST[k]||(ST[k]={w:0,g:0});}
 function rec(win){const k=NET?'online':curDiff;const o=stat(k);o.g++;if(win)o.w++;try{localStorage.setItem('dc_stats',JSON.stringify(ST));}catch(e){}stats();}
-function stats(){let w=0,g=0;for(const k in ST){w+=ST[k].w;g+=ST[k].g;}$('stW').textContent=w;$('stG').textContent=g;}
+function stats(){let w=0,g=0;for(const k in ST){w+=ST[k].w;g+=ST[k].g;}$('stW').textContent=w;$('stG').textContent=g;document.querySelectorAll('#dlist button').forEach(b=>{const o=ST[b.dataset.d];b.querySelector('i').textContent=o&&o.w?o.w+' g‘alaba':'';});}
 function save(){try{localStorage.setItem('vq_who',JSON.stringify({n:$('nick').value.trim(),f:pfac,c:pcol,d:pdiff}));}catch(e){}}
-function who(){$('whoSw').style.background=COLS[pcol].c;}
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-function cardsFor(t){const art=i=>ARTS.length?ARTS[i%ARTS.length]:'';
- if(t==='solo'){const D3=[['easy','OSON','MASHQ MAYDONI','Raqiblar sekin rivojlanadi va kech hujum qiladi. O‘rganish uchun.',0],['norm','O‘RTA','QORLI FRONT','Muvozanatli jang: 5 raqib, hamma hammaga qarshi.',1],['hard','QIYIN','MUZLI DO‘ZAX','Raqiblar boyroq va tez hujum qiladi.',2]];
-  return D3.map(([k,a,b,tx,ai])=>{const o=stat(k);return{id:k,k:a,h:b,st:o.w?o.w+' G‘ALABA':(o.g?o.g+' JANG':'YANGI'),sc:o.w?'ok':'',bar:Math.min(1,o.w/5),tx,art:art(ai),cta:'JANGGA'};}).concat([{id:'camp',k:'TEZ KUNDA',h:'KAMPANIYA',st:'YOPIQ',sc:'lk',tx:'Bosqichma-bosqich vazifalar keyingi versiyalarda.',art:art(3),lk:1}]);}
- if(t==='online'){const o=stat('online');return[{id:'mk',k:'DO‘STLAR BILAN',h:'XONA OCHISH',st:o.g?o.w+'/'+o.g+' G‘ALABA':'2–6 KISHI',sc:o.w?'ok':'',tx:'4 xonali kod olasiz. Jangni sizning telefoningiz boshqaradi.',art:art(4),cta:'OCHISH'},
-  {id:'join',k:'KOD BILAN',h:'XONAGA KIRISH',st:'KODNI KIRITING',tx:'',ex:'<input class="code" id="rc2" inputmode="numeric" maxlength="4" placeholder="0000" value="'+esc($('rcode').value)+'">',art:art(5),cta:'KIRISH'}];}
- if(t==='cmd'){const F=[['usa','YUQORI TEXNOLOGIYA','AQSh','Yuk vertolyoti, Patriot, Strategiya markazi. Superqurol: zarrachali to‘p.',3],['china','TO‘DA KUCHI','XITOY','Atom reaktori, og‘ir tank, yadroviy to‘p. Superqurol: yadro raketasi.',0],['gla','ARZON VA TEZ','GLA','Elektrsiz, Qora bozor, Scud. Superqurol: Scud bo‘roni.',2]];
-  return[{id:'prof',k:'PROFIL',h:esc(($('nick').value.trim()||'QO‘MONDON').toUpperCase()),st:COLS[pcol].n.toUpperCase(),sc:'ok',ex:'<input id="nk2" maxlength="14" placeholder="Ismingiz" value="'+esc($('nick').value)+'"><div class="sw">'+COLS.map((c,i)=>'<button data-c="'+i+'" aria-label="'+c.n+'" class="'+(i===pcol?'on':'')+'" style="background:'+c.c+'"></button>').join('')+'</div>',art:art(5)}]
-   .concat(F.map(([f,a,b,tx,ai])=>({id:'f_'+f,k:a,h:b,st:pfac===f?'TANLANGAN':'',sc:'ok',tx,art:art(ai),cta:'TANLASH'})));}
- return[['IQTISOD','PUL VA NEFT','Buldozer bilan Ta’minot markazi quring — yuk mashinalari qutilardan pul tashiydi. Neft bazasini askar bilan egallang.',0],['BOSHQARUV','BUYRUQLAR','Birlikni bosing → xaritaga bosing: yuradi. Dushmanga bosing: hujum. Ikki marta bosish — shu turdagi hammasi.',1],['XARITA','TO‘SIQLAR','Suv, tog‘, tosh va archalardan faqat havo kuchlari o‘tadi. Muzlagan ko‘l ustidan yursa bo‘ladi.',4],['KUCH','SUPERQUROL','Superqurol binosi qurilsa, tepada qizil Super tugmasi chiqadi. Har bir tomonda boshqacha.',2]].map(([a,b,tx,ai],i)=>({id:'h'+i,k:a,h:b,st:'',tx,art:art(ai)}));}
-const HEAD={solo:'YAKKA O‘YIN',online:'ONLINE',cmd:'QO‘MONDON',help:'QO‘LLANMA'};
-function renderTab(t){tab=t;$('mhead').textContent=HEAD[t];document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
- const L=cardsFor(t);if(!csel[t]||!L.some(c=>c.id===csel[t]))csel[t]=t==='solo'?pdiff:t==='cmd'?'f_'+pfac:L[0].id;
- $('cards').innerHTML=L.map(c=>'<article class="cd'+(c.id===csel[t]?' sel':'')+(c.lk?' lk':'')+'" data-id="'+c.id+'"'+(c.art?' style="background-image:url('+c.art+')"':'')+'><div class="cdin"><p class="k">'+c.k+'</p><h3>'+c.h+'</h3>'+(c.st?'<p class="stt '+(c.sc||'')+'">'+c.st+'</p>':'')+(c.bar!==undefined?'<div class="bar"><i style="width:'+Math.round(c.bar*100)+'%"></i></div>':'')+(c.ex?'<div class="ex">'+c.ex+'</div>':(c.tx?'<p class="tx">'+c.tx+'</p>':''))+'</div>'+(c.cta?'<button class="cta">'+c.cta+'</button>':'')+'</article>').join('');
- const sc=$('cards').querySelector('.cd.sel');if(sc)sc.scrollIntoView({block:'nearest',inline:'center'});save();}
-$('cards').addEventListener('click',ev=>{const cd=ev.target.closest('.cd');if(!cd||cd.classList.contains('lk'))return;const id=cd.dataset.id;
- const sw=ev.target.closest('[data-c]');if(sw){pcol=+sw.dataset.c;who();renderTab(tab);return;}
- if(ev.target.closest('input'))return;
- if(ev.target.closest('.cta')){act(id);return;}
- if(csel[tab]!==id){csel[tab]=id;cd.parentNode.querySelectorAll('.cd').forEach(x=>x.classList.toggle('sel',x===cd));if(tab==='solo'){pdiff=id;save();}}});
-$('cards').addEventListener('input',ev=>{if(ev.target.id==='nk2'){$('nick').value=ev.target.value;save();const h=ev.target.closest('.cd').querySelector('h3');h.textContent=(ev.target.value.trim()||'QO‘MONDON').toUpperCase();}if(ev.target.id==='rc2')$('rcode').value=ev.target.value.replace(/\D/g,'');});
-function act(id){if(tab==='solo'){pdiff=id;curDiff=id;save();goLand();newGame(id);}
- else if(id==='mk')$('mkroom').click();else if(id==='join'){$('rcode').value=($('rc2')||{value:''}).value.replace(/\D/g,'');$('joinroom').click();}
- else if(id.startsWith('f_')){pfac=id.slice(2);save();renderTab('cmd');toast('Tomon: '+FAC[pfac].n);}}
-document.querySelectorAll('.tb').forEach(b=>b.addEventListener('click',()=>renderTab(b.dataset.tab)));
-$('mwho').addEventListener('click',()=>renderTab('cmd'));$('mset').addEventListener('click',()=>$('sheet').hidden=false);$('shClose').addEventListener('click',()=>$('sheet').hidden=true);
-function makeArts(){if(ARTS.length||!window.THREE)return;try{const V=[[MOUNT[0][0],MOUNT[0][1]],[LAKES[0][0],LAKES[0][1]],[CX,CY],[MOUNT[2][0],MOUNT[2][1]],[TREES[(TREES.length/3)|0].x,TREES[(TREES.length/3)|0].y],[PONDS[0][0],PONDS[0][1]]];
- const W=cv.width,H=cv.height,c2=document.createElement('canvas');c2.width=270;c2.height=360;const g=c2.getContext('2d'),cw=Math.min(W,H*.75);const fv=fogMesh.visible;fogMesh.visible=false;
- for(const[x,y]of V){camera.position.set(x+230,250,y+330);camera.lookAt(x,30,y);sun.position.set(x-520,1000,y-260);sun.target.position.set(x,0,y);R3.render(scene,camera);g.drawImage(cv,(W-cw)/2,0,cw,H,0,0,270,360);ARTS.push(c2.toDataURL('image/jpeg',.72));}
- fogMesh.visible=fv;renderTab(tab);}catch(e){}}
-
+function who(){$('whoSw').style.background=COLS[pcol].c;$('whoN').textContent=($('nick').value.trim()||'Qo‘mondon')+' · '+FAC[pfac].n;
+ document.querySelectorAll('.bn').forEach(b=>b.classList.toggle('on',b.dataset.f===pfac));document.querySelectorAll('#swc button').forEach((b,i)=>b.classList.toggle('on',i===pcol));
+ document.querySelectorAll('#dlist button').forEach(b=>b.classList.toggle('on',b.dataset.d===pdiff));}
+function renderTab(t){tab=t;document.querySelectorAll('#pml button').forEach(b=>b.classList.toggle('on',b.dataset.p===t));document.querySelectorAll('.pp').forEach(p=>p.classList.toggle('on',p.dataset.pp===t));who();stats();}
+$('swc').innerHTML=COLS.map((c,i)=>'<button data-c="'+i+'" aria-label="'+c.n+'" style="background:'+c.c+'"></button>').join('');
+$('swc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pcol=+b.dataset.c;save();who();}});
+document.querySelectorAll('.bn').forEach(b=>b.addEventListener('click',()=>{pfac=b.dataset.f;save();who();toast('Tomon: '+FAC[pfac].n);}));
+$('dlist').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){pdiff=b.dataset.d;save();who();}});
+$('nick').addEventListener('input',()=>{save();who();});
+$('rcode').addEventListener('input',()=>{$('rcode').value=$('rcode').value.replace(/\D/g,'');});
+$('goSolo').addEventListener('click',()=>{curDiff=pdiff;save();goLand();newGame(pdiff);});
+document.querySelectorAll('#pml button').forEach(b=>b.addEventListener('click',()=>renderTab(b.dataset.p)));
 {try{const w=JSON.parse(localStorage.getItem('vq_who')||'null');if(w){if(w.n)$('nick').value=w.n;if(FAC[w.f])pfac=w.f;if(COLS[w.c])pcol=w.c;if(DIFF[w.d])pdiff=w.d;}}catch(e){}
- who();stats();renderTab('solo');}
+ renderTab('solo');}
 $('again').addEventListener('click',()=>{$('end').hidden=true;$('menu').hidden=false;started=false;renderTab(tab);if(NET&&NET.ws)try{NET.ws.close();}catch(e){}NET=null;});
 
 /* ---------- input ---------- */
