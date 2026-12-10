@@ -591,7 +591,7 @@ function canPlace(team,type,x,y){const r=B[type].r;if(x<r+10||y<r+10||x>WW-r-10|
  for(const e of BLD)if(dist(e,{x,y})<e.r+r+10)return false;
  for(const p of piles.concat(oils))if(dist(p,{x,y})<p.r+r+14)return false;
  for(const o of near(x,y,r+130))if(dist(o,{x,y})<o.r+r+6)return false;
- return BLD.some(e=>e.team===team&&dist(e,{x,y})<ZONE);}
+ return true;}
 
 function order(u,x,y,t){u.mx=x;u.my=y;u.tgt=t||null;u.forced=!!t;u.mtl=Math.hypot(x-u.x,y-u.y)/u.spd*1.8+4;if(u.type==='dozer')u.job=null;}
 function nearestEnemy(u,range){const w=u.d.wpn;let best=null,bd=range;for(const e of ents){if(e.team===u.team||e.hp<=0||!canHit(w,e))continue;const d=dist(u,e)-e.r;if(d<bd){bd=d;best=e;}}return best;}
@@ -1288,7 +1288,7 @@ const _sp=document.createElement('div');_sp.style.cssText='position:fixed;left:0
 function mini(){const land=VW>VH&&VH<560,mw=land?Math.min(104,VH*.27):Math.min(118,VW*.29),sr=_sp.offsetWidth||0,st=_sp.offsetHeight||0;return{x:VW-mw-12-sr,y:12+st,w:mw,h:mw};}
 function gpoly(x,y,r,n=28){ctx.beginPath();for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,[px,py]=PJ(x+Math.cos(a)*r,1,y+Math.sin(a)*r);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}}
 function drawOverlay(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,VW,VH);
- if(placing){ctx.setLineDash([8,8]);ctx.strokeStyle='rgba(60,170,90,.85)';ctx.fillStyle='rgba(120,230,140,.12)';ctx.lineWidth=2;for(const e of BLD)if(e.team===0&&inView(e)){gpoly(e.x,e.y,ZONE,40);ctx.fill();ctx.stroke();}ctx.setLineDash([]);}
+ if(placing){ctx.setLineDash([8,8]);ctx.strokeStyle='rgba(60,170,90,.85)';ctx.fillStyle='rgba(120,230,140,.12)';ctx.lineWidth=2;ctx.setLineDash([]);}
  for(const e of sel){if(e.hp<=0)continue;const hh=e.d.air?flyH(e):0;ctx.strokeStyle=e.team?'#ff6a5a':'#f4ff6a';ctx.lineWidth=2.2;ctx.beginPath();for(let i=0;i<=20;i++){const a=i/20*Math.PI*2,[px,py]=PJ(e.x+Math.cos(a)*(e.r+7),hh,e.y+Math.sin(a)*(e.r+7));i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();
   if(e.isB&&e.d.wpn){ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(255,220,120,.8)';gpoly(e.x,e.y,e.d.wpn.rng,48);ctx.stroke();ctx.setLineDash([]);}
   if(e.isB&&e.rally){const[a1,b1]=PJ(e.x,0,e.y),[a2,b2]=PJ(e.rally.x,0,e.rally.y);ctx.strokeStyle='#d6ff7a';ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(a1,b1);ctx.lineTo(a2,b2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#d6ff7a';ctx.beginPath();ctx.arc(a2,b2,4,0,7);ctx.fill();}}
