@@ -69,7 +69,7 @@ body.land #panel{padding:5px 10px;padding-bottom:max(5px,env(safe-area-inset-bot
 #toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#000c;border:1px solid var(--edge);padding:7px 14px;border-radius:8px;font-size:14px;z-index:6;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
 </style>
-<div id="toast"></div>
+<div id="toast"></div><button id="fcancel" hidden>✕ Bekor qilish</button>
 <div id="panel"><div id="pinfo"></div><div id="pbtns"></div></div>
 
 <style>
@@ -351,6 +351,12 @@ body:not(.inmenu) #mist{opacity:.55}
 .cmd b{color:#f1ede7!important}.cmd small{color:#c9a59f!important}
 .cmd:active{background:rgba(160,60,50,.35)!important}.cmd.on{background:linear-gradient(160deg,#7d2a23,#5e1c17)!important}.cmd.on b,.cmd.on small{color:#fff!important}
 #toast{background:rgba(32,34,38,.94)!important;border-left-color:#a33a30!important;color:#f1ede7!important}
+
+#fcancel{position:absolute;left:50%;bottom:calc(96px + var(--sb));transform:translateX(-50%);z-index:6;min-height:42px;padding:0 22px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(160deg,#9a3329,#6a1f19);color:#fff;font:700 14px Cinzel,serif;letter-spacing:1px;box-shadow:0 6px 16px rgba(0,0,0,.45)}#fcancel[hidden]{display:none}
+
+.rmlogo img{width:132px!important}.rmlogo small{font-size:7px!important;letter-spacing:4px!important;margin-top:-2px!important}
+.rmtop{top:calc(6px + var(--st))!important}.rmst{margin-top:4px!important}.rmtabs{top:calc(58px + var(--st))!important}
+.rmg{top:calc(100px + var(--st))!important;bottom:calc(16px + var(--sb))!important}
 #end h1{text-align:center}#end p{text-align:center;color:var(--mut)}
 </style>
 <div id="menu" class="ov rm">
@@ -375,8 +381,8 @@ body:not(.inmenu) #mist{opacity:.55}
    </div>
   <div class="rcol w2"><div class="tl red prof"><svg viewBox="0 0 24 24" width="30" height="30" fill="#f3e9e4"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><b>Profil</b><input id="nick" maxlength="14" placeholder="Ismingiz"><div class="sw" id="swc"></div></div></div>
  </section>
- <div class="rmhint"><span><i>●</i> Tanlash</span><span><i>◆</i> Tablar orqali bo‘limlar</span><span><i>▲</i> Telefonni yotqizib o‘ynang</span></div>
- <div class="rmsheet" id="sh_help" hidden><div class="shb"><h3>Qo‘llanma</h3><p><b>Pul.</b> Buldozer bilan Ta’minot markazi quring — yuk mashinalari qutilardan pul tashiydi ($100 har yuk).</p><p><b>Neft.</b> Neft bazasiga askar yuborib egallang.</p><p><b>Boshqaruv.</b> Birlikni bosing → xaritaga bosing. Ikki marta bosish — shu turdagi hammasi.</p><p><b>Xarita.</b> Ochilmagan joylar qorong‘i — u yerga razvedka yuboring.</p><button class="rbtn" data-close>Yopish</button></div></div>
+ 
+ <div class="rmsheet" id="sh_help" hidden><div class="shb"><h3>Qo‘llanma</h3><p><b>Pul.</b> Buldozer bilan Ta’minot markazi quring — yuk mashinalari qutilardan pul tashiydi ($100 har yuk).</p><p><b>Neft.</b> Neft bazasiga askar yuborib egallang.</p><p><b>Boshqaruv.</b> Birlikni bosing → xaritaga bosing. Ikki marta bosish — shu turdagi hammasi.</p><p><b>Xarita.</b> Ochilmagan joylar qorong‘i — u yerga razvedka yuboring.</p><p><b>G‘alaba.</b> Raqibning barcha binolari va buldozerlarini yo‘q qiling — qolgan qo‘shini portlab ketadi va u mag‘lub bo‘ladi.</p><button class="rbtn" data-close>Yopish</button></div></div>
  <div class="rmsheet" id="sh_set" hidden><div class="shb"><h3>Sozlamalar</h3><label class="tgl"><input type="checkbox" id="landck" checked> Yotiq ekranda o‘ynash</label><p>Telefonga o‘rnatish: Safari → Ulashish → «Ekranga qo‘shish».</p><p class="ver">DectaOne · v13</p><button class="rbtn" data-close>Yopish</button></div></div>
 </div>
 <div id="lobby" class="ov gx" hidden><div class="gxw"><div class="gxl"><small>Jang xonasi</small><div class="gxcode" id="lobbyCode">····</div><p id="lobbyMsg" class="sub"></p><div class="gxb"><button class="gold" id="startnet" hidden>Jangni boshlash</button><button class="ghost" id="leavenet">Chiqish</button></div></div><div class="gxr"><h3>Qo‘mondonlar</h3><div id="lobbyList"></div></div></div></div>
@@ -570,7 +576,7 @@ const supName=t=>D(t,'super').n;
 function newGame(k){
  if(NET&&NET.ws)try{NET.ws.close();}catch(e){}NET=null;NT=6;TEAMS=[0,1,2,3,4,5];BI=[0,1,2,3,4,5];REP=new Map();
  setCols();dv=DIFF[k];const fi=FACS.indexOf(pfac);fac=[pfac,...[1,2,3,4,5].map(i=>FACS[(fi+i)%3])];
- ents=[];shots=[];fx=[];pings=[];strikes=[];sel=[];placing=null;targeting=false;over=false;paused=false;nid=1;time=0;charge=TEAMS.map(()=>0);SUPC=TEAMS.map(()=>0);money=TEAMS.map(()=>5000);
+ ELIM=[];ents=[];shots=[];fx=[];pings=[];strikes=[];sel=[];placing=null;targeting=false;over=false;paused=false;nid=1;time=0;charge=TEAMS.map(()=>0);SUPC=TEAMS.map(()=>0);money=TEAMS.map(()=>5000);
  vis=new Uint8Array(FC*FR);seen=new Uint8Array(FC*FR);
  piles=PILES0.map(([x,y,a])=>({pile:1,x,y,r:a>12000?30:26,amt:a}));oils=OIL0.map(([x,y])=>({oil:1,x,y,r:24,owner:-1,cp:0,ct:-1,tick:0}));
  BASE.forEach(([x,y],t)=>{const a=Math.atan2(CY-y,CX-x);add(t,'hq',x,y);add(t,'dozer',x+Math.cos(a)*74,y+Math.sin(a)*74);});
@@ -712,23 +718,29 @@ function update(dt){
  const dead=ents.filter(e=>e.hp<=0);
  if(dead.length){for(const e of dead){if(e.sold){fx.push({k:'dust',x:e.x,y:e.y,t:.8,m:.8});continue;}fx.push({k:'boom',x:e.x,y:e.y,t:e.isB?1:.55,m:e.isB?1:.55,r:e.isB?e.r*1.3:e.r*1.6});if(e.isB||e.d.air)fx.push({k:'scar',x:e.x,y:e.y,r:e.isB?e.r:10,t:30,m:30});
    if(e.type==='power'&&fac[e.team]==='china'&&!e.sold){fx.push({k:'boom',x:e.x,y:e.y,t:1.4,m:1.4,r:90});for(const o of ents)if(o.hp>0&&!o.d.air&&dist(o,e)<230&&o!==e)hit(o,350,'shl',null);}
-   if(e.type==='hq'&&e.team!==0&&ai[e.team]){ai[e.team].dead=true;toast(TNAME[e.team]+' shtab yo‘q qilindi!');}}
+   if(e.type==='hq'&&e.team!==0)toast(TNAME[e.team]+' shtab yo‘q qilindi!');}
   ents=ents.filter(e=>e.hp>0);BLD=ents.filter(e=>e.isB);sel=sel.filter(e=>e.hp>0);for(const e of ents){if(e.tgt&&e.tgt.hp<=0)e.tgt=null;if(e.job&&e.job.hp<=0)e.job=null;}}
  separate();
  if((fogT-=dt)<=0){fogT=.2;fogUpdate();sel=sel.filter(shown);}
  if(!NET)for(let t=1;t<NT;t++)if((ai[t].think-=dt)<=0){ai[t].think=1.5;aiThink(t);}
- if(!hqOf(0))finish(false);else if(TEAMS.slice(1).every(t=>!hqOf(t)))finish(true);
+ elimCheck();
 }
-function finish(win){if(over)return;over=true;try{rec(win);}catch(e){}$('endT').textContent=win?'G‘alaba!':'Mag‘lubiyat';$('endP').textContent=(win?'Barcha raqib shtablari yo‘q qilindi. ':'Shtabingiz qulab tushdi. ')+'Vaqt: '+Math.floor(time/60)+' daq '+String(Math.floor(time%60)).padStart(2,'0')+' son.';setTimeout(()=>$('end').hidden=false,900);}
+let ELIM=[];
+function alive(t){return ents.some(e=>e.team===t&&e.hp>0&&(e.isB||e.type==='dozer'));}
+function elimCheck(){for(const t of TEAMS){if(ELIM[t]||alive(t))continue;ELIM[t]=true;if(ai[t])ai[t].dead=true;
+  for(const e of ents)if(e.team===t&&e.hp>0){e.hp=0;fx.push({k:'boom',x:e.x,y:e.y,t:.7,m:.7,r:(e.r||8)*2});}
+  toast(t===0?'Barcha binolaringiz va buldozerlaringiz yo‘q qilindi':TNAME[t]+' qo‘mondoni mag‘lub bo‘ldi!');}
+ if(ELIM[0])finish(false);else if(TEAMS.slice(1).every(t=>ELIM[t]))finish(true);}
+function finish(win){if(over)return;over=true;try{rec(win);}catch(e){}$('endT').textContent=win?'G‘alaba!':'Mag‘lubiyat';$('endP').textContent=(win?'Barcha raqib qo‘mondonlar mag‘lub bo‘ldi. ':'Barcha binolaringiz va buldozerlaringiz yo‘q qilindi. ')+'Vaqt: '+Math.floor(time/60)+' daq '+String(Math.floor(time%60)).padStart(2,'0')+' son.';setTimeout(()=>$('end').hidden=false,900);}
 function sell(e){const v=Math.floor((e.d.cost||0)*.5*e.hp/e.max);money[e.team]+=v;e.sold=true;e.hp=0;if(e.team===0)fx.push({k:'txt',x:e.x,y:e.y,s:'+$'+v,t:1.2,m:1.2});}
 
 /* ---------- AI ---------- */
 function aiThink(T){
- const hq=hqOf(T);if(!hq)return;const A=ai[T],mine=ents.filter(e=>e.team===T);
- const foes=TEAMS.filter(t=>t!==T&&hqOf(t));
+ const mine=ents.filter(e=>e.team===T);const hq=hqOf(T)||mine.find(e=>e.isB)||mine.find(e=>e.type==='dozer');if(!hq||ELIM[T])return;const A=ai[T];
+ const foes=TEAMS.filter(t=>t!==T&&!ELIM[t]);
  const cnt=t=>mine.filter(e=>e.type===t).length,hasB=t=>mine.some(e=>e.type===t&&e.built>=1);
  const dozers=mine.filter(e=>e.type==='dozer');
- if(!dozers.length&&!hq.q.length&&money[T]>=ucost(T,'dozer')){money[T]-=ucost(T,'dozer');hq.q.push('dozer');}
+ if(!dozers.length&&hq.type==='hq'&&!hq.q.length&&money[T]>=ucost(T,'dozer')){money[T]-=ucost(T,'dozer');hq.q.push('dozer');}
  const foeAir=ents.some(e=>e.team!==T&&e.d.air);
  const idle=dozers.find(d=>!d.job);
  const F=FAC[fac[T]],plan=F.plan,nopw=F.nopw;
@@ -759,11 +771,11 @@ function aiThink(T){
  for(const u of army)if(u.capT&&u.capT.owner===T)u.capT=null;
  const threat=ents.find(e=>e.team!==T&&!e.isB&&dist(e,hq)<480);
  if(threat)for(const a of home)if(!a.tgt&&dist(a,threat)<750)order(a,threat.x,threat.y);
- if(time>dv.first&&home.length>=A.wave&&foes.length){const ft=foes[Math.random()*foes.length|0];const tg=BLD.filter(e=>e.team===ft).sort((a,b)=>dist(a,hq)-dist(b,hq))[0];
+ if(time>dv.first&&home.length>=A.wave&&foes.length){const ft=foes[Math.random()*foes.length|0];const tg=ents.filter(e=>e.team===ft&&(e.isB||e.type==='dozer')).sort((a,b)=>dist(a,hq)-dist(b,hq))[0];
   if(tg){for(const a of home){a.att=1;order(a,tg.x+(Math.random()-.5)*60,tg.y+(Math.random()-.5)*60);}A.wave=Math.min(16,A.wave+2);if(ft===0)toast(TNAME[T]+' qo‘shini sizga hujum qilmoqda!');}}
  for(const a of army)if(a.att&&a.mx==null&&!a.tgt){const tg=ents.filter(e=>e.team!==T&&canHit(a.d.wpn,e)).sort((x,y)=>dist(x,a)-dist(y,a))[0];if(tg)order(a,tg.x,tg.y);}
  if(SUPC[T]>=1&&foes.length){const ft=foes[Math.random()*foes.length|0];const bs=BLD.filter(e=>e.team===ft);const t=bs[Math.random()*bs.length|0];if(t)superStrike(T,t.x,t.y);}
- if(charge[T]>=1&&time>dv.first*.8&&foes.length){const ft=foes[Math.random()*foes.length|0];const bs=BLD.filter(e=>e.team===ft&&e.type!=='hq');const t=bs.length?bs[Math.random()*bs.length|0]:hqOf(ft);if(t)strike(T,t.x,t.y);}
+ if(charge[T]>=1&&time>dv.first*.8&&foes.length){const ft=foes[Math.random()*foes.length|0];const bs=BLD.filter(e=>e.team===ft&&e.type!=='hq');const t=bs.length?bs[Math.random()*bs.length|0]:(hqOf(ft)||ents.find(e=>e.team===ft));if(t)strike(T,t.x,t.y);}
 }
 
 /* ---------- 3D renderer (three.js): low-poly, soft sun shadows, snow ---------- */
@@ -1192,8 +1204,19 @@ function umodel(type,F,c,cd,d){const g=G();let tur=null,turY=0,rot=[],h=10;const
    else{t.box(20,3,9,-4,0,0,MET);t.cbox(22,3.6,7.4,-3,3,0,dk,{tf:.95,rz:.18});const mc=type==='scud'?'#d8d4c0':'#e8ecf0';t.cylX(2.2,20,-3,8.6,0,mc,10);t.add(new THREE.ConeGeometry(2.2,6,10),type==='scud'?'#7a2a1c':c,10,8.6,0,0,0,-Math.PI/2);
     for(const sd of[-1,1])t.box(4,.4,2.4,-11,8.6,sd*2.6,mc);}
    h=18;break;}
-  case'dozer':{const Y='#d9a43a';tracks(20,14,.9);g.cbox(18,7,10,-1,2.6,0,camo([Y,'#8a6a2a',Y],1,4),{tf:.85});g.cbox(8,7,9,-4,9.4,0,Y,{tf:.8,tb:.9,tz:.9});g.box(.4,4,7,-.1,10.4,0,GLS);for(const sd of[-1,1])g.box(5,3.6,.4,-4,10.4,sd*4.6,GLS);
-   g.cbox(3,10,22,13,0,0,'#8a8676',{tf:.5,ox:1.5});for(const sd of[-1,1])g.box(9,1.6,1.6,8,4,sd*7,MET);g.cyl(.8,.8,6,-9,9,3,'#2a2a25',6);g.box(5,2,.6,-1,9.6,5.2,c);g.box(5,2,.6,-1,9.6,-5.2,c);h=16;break;}
+  case'dozer':{
+   if(CH){const R1='#8f2a22',R2='#5e1b16',OL='#4f5a3c';tracks(23,16,1);
+    g.cbox(20,6.5,12,-1.5,2.6,0,camo([OL,'#3c4530','#5c6747'],1.6,7),{tf:.8,ch:.8});g.cbox(9,6,6,-6,9.1,-2.6,camo([OL,'#3c4530',OL],1.6,8),{tf:.9,ch:.6});
+    g.cbox(7,7.5,7,2,9.1,2.4,R1,{tf:.82,tb:.95,tz:.9,ch:.6});g.box(.4,4,5.6,5.3,10.5,2.4,GLS);g.box(4.4,3.4,.4,2,10.6,6.1,GLS);g.cbox(7.6,1,7.6,2,16.6,2.4,R2,{ch:.3});g.ext([[1.6,0],[.62,.5],[.5,1.5],[0,.8],[-.5,1.5],[-.62,.5],[-1.6,0],[-.62,-.5],[-.5,-1.5],[0,-.8],[.5,-1.5],[.62,-.5]],.4,2,12.4,6.2,'#f0c040',0,0,0);
+    g.cbox(4,13,26,15,0,0,'#6d6a5c',{tf:.45,ox:2,ch:.5});for(let k=0;k<5;k++)g.box(1.2,1.6,1.4,17.2,.2,-10+k*5,'#3a3a32');for(const sd of[-1,1]){g.box(10,2,2,9,4.5,sd*8,R2);g.cyl(.9,.9,5,8,4,sd*8,'#a9a99a',6);}
+    g.cyl(1,1.2,9,-9,9.1,-4,'#2a2a25',8);g.cyl(1.3,1.3,1,-9,18,-4,'#1d1d1a',8);g.box(3,1.6,4,-11,9.1,3,'#6b5a3a');h=19;}
+   else{const Y='#e0b23e',W='#e8e9e4';tracks(20,14,.9);
+    g.cbox(18,6.5,10.5,-1,2.6,0,camo([Y,'#b98d2c',Y],1.6,4),{tf:.82,ch:.7});g.box(18.4,1,10.9,-1,6.4,0,c);
+    g.cbox(9,8,9.4,-3.5,9.1,0,W,{tf:.78,tb:.95,tz:.92,ch:.6});g.box(.4,5,7.6,.9,10.4,0,GLS);for(const sd of[-1,1])g.box(6,4.4,.4,-3.6,10.6,sd*4.6,GLS);g.cbox(9.6,1,10,-3.5,17.1,0,'#2f3337',{ch:.3});
+    for(const sd of[-1,1]){g.box(.8,1,.8,-7,18.1,sd*3.6,'#ffb347');g.box(1,.8,1.4,9.6,7.6,sd*4.2,'#bfe6ff');}
+    g.cbox(3,10,22,13,0,0,'#9a988a',{tf:.5,ox:1.5,ch:.5});g.box(1.4,1.2,22,14.7,.2,0,'#5c5b52');for(const sd of[-1,1]){g.box(9,1.6,1.6,8,4,sd*7,MET);g.cyl(.7,.7,5,7.5,3.6,sd*7,'#c8c8c0',6);}
+    g.cbox(4,2.4,8,-11,3.2,0,'#3a3a35',{ch:.3});for(let k=0;k<3;k++)g.add(new THREE.BoxGeometry(.6,3.2,.6),'#555',-13,2.6,-2.6+k*2.6,0,0,.5);g.cyl(.7,.7,7,-7,9.1,3.4,'#3a3a35',6);h=18;}
+   break;}
   case'truck':{for(const x of[9,-3,-10])for(const sd of[-1,1])wheel(x,sd*6.2,3,2.4);g.cbox(30,3,12,0,3.4,0,MET);g.cbox(8,8,12,10,5.4,0,CM,{tf:.75,tz:.92});g.box(.5,3.6,10,13.4,9.2,0,GLS);
    g.cbox(19,9,12.4,-5,6.4,0,camo(['#6b6a4a','#4c4b35','#7a7556'],1,5),{tz:.92});for(let i=0;i<4;i++)g.box(.5,.6,12.8,-13+i*5.4,15.4,0,'#3f3e2c');g.box(3,1.4,1,13.8,6,4.6,'#9fdcff');g.box(3,1.4,1,13.8,6,-4.6,'#9fdcff');g.box(1.2,9,1.2,-14.4,6.4,5.6,c);h=16;break;}}}
  return{geo:g.build(),tur:tur&&tur.build(),turY,rot,h};}
@@ -1334,10 +1357,11 @@ function hint(){const has=t=>ents.some(e=>e.team===0&&e.type===t);
  if(!has('barracks'))return'<b>Kazarma</b> quring va askar tayyorlang';if(!has('factory'))return'<b>Tank zavodi</b> quring';if(canB(0,'airfield')&&!has('airfield'))return'<b>Aerodrom</b> — havo kuchlari uchun';return oils.some(o=>o.owner===0)?'barcha <b>raqib shtablarini</b> yo‘q qiling':'Askar bilan <b>neft bazasini</b> egallang — doimiy pul';}
 function panel(){
  let info='',b=[];const s=sel;
- if(placing){info=`<b>${D(0,placing).n}</b> — yorug‘ hudud ichida joyni bosing`;b.push(['cancel','Bekor qilish','',0,'alt']);}
+ if(placing){info=`<b>${D(0,placing).n}</b> — xaritadagi bo‘sh joyni bosing`;b.push(['cancel','Bekor qilish','',0,'alt']);}
  else if(targeting){info=`<b>${targeting==='sup'?supName(0):pwName(0)}</b> — nishonni xaritada bosing`;b.push(['cancel','Bekor qilish','',0,'alt']);}
  else if(!s.length){info=hint();b.push(['army','Butun armiya','jangchilar',0],['airs','Havo kuchlari','tanlash',0],['dozers','Buldozer','tanlash',0],['home','Bazaga','kamera',0]);}
  else if(s.length===1&&s[0].isB){const e=s[0];info=`<b>${e.d.n}</b> · ${Math.ceil(e.hp)}/${e.max}`+(e.built<1?` · qurilmoqda ${Math.floor(e.built*100)}%`:'')+(e.team?' · '+TNAME[e.team]+' dushman':'');
+  if(e.team===0&&e.built<1)b.push(['csite','Qurilishni bekor qilish','+$'+e.d.cost+' qaytadi',0,'warn']);
   if(e.team===0&&e.built>=1){for(const t of makes(e)){const qc=e.q.filter(x=>x===t).length,c=ucost(0,t);const ok=unitOK(0,t);b.push(['make:'+t,D(0,t).n,ok?'$'+c+(qc?' · ×'+qc:''):'kerak: '+D(0,D(0,t).req).n,money[0]<c||e.q.length>=5||!ok]);}
    b.push(['repair',e.rep?'Ta’mirlanmoqda':'Ta’mirlash',e.hp>=e.max?'butun':e.rep?'to‘xtatish':'pul sarflanadi',e.hp>=e.max&&!e.rep,e.rep?'on':'']);
    if(e.type!=='hq'){const armed=e.sellAt&&time-e.sellAt<2.5;b.push(['sell',armed?'Tasdiqlang!':'Sotish','+$'+Math.floor(e.d.cost*.5*e.hp/e.max),0,armed?'warn':'alt']);}
@@ -1349,14 +1373,16 @@ function panel(){
    b.push(['stop','To‘xta','buyruqni bekor',0,'alt']);}}
  const key=info+JSON.stringify(b);if(key===lastKey)return;lastKey=key;
  $('pinfo').innerHTML=info;$('pbtns').innerHTML=b.map(([a,n,c,dis,cl])=>`<button class="cmd ${cl||''}" data-a="${a}"${dis?' disabled':''}><b>${n}</b><small>${c}</small></button>`).join('');}
-function hud(){const mv=Math.floor(money[0]);if(mv!==lastM){lastM=mv;$('money').textContent='$'+mv;}
+function hud(){{const fc=$('fcancel'),on=!!(placing||targeting);if(fc.hidden===on)fc.hidden=!on;}const mv=Math.floor(money[0]);if(mv!==lastM){lastM=mv;$('money').textContent='$'+mv;}
  const p=P[0],el=$('pwr');el.textContent=p.no?'Elektrsiz':(VW<430?`${p.p}/${p.u}`:`Quvvat ${p.p}/${p.u}`);el.classList.toggle('low',p.low);
  {const sw=$('sw'),has=hasBld(0,'super');sw.hidden=!has;if(has){sw.style.setProperty('--c',Math.floor(SUPC[0]*100)+'%');sw.classList.toggle('ready',SUPC[0]>=1);sw.textContent=SUPC[0]>=1?'SUPER!':'Super '+Math.floor(SUPC[0]*100)+'%';}}
  const g=$('gp'),n=pwName(0);g.style.setProperty('--c',Math.floor(charge[0]*100)+'%');g.classList.toggle('ready',charge[0]>=1);g.textContent=charge[0]>=1?n+'!':n+' '+Math.floor(charge[0]*100)+'%';}
+$('fcancel').addEventListener('click',()=>{placing=null;targeting=false;lastKey='';$('fcancel').hidden=true;toast('Bekor qilindi');});
 $('pbtns').addEventListener('click',ev=>{const bt=ev.target.closest('button');if(!bt||bt.disabled||over)return;const[a,t]=bt.dataset.a.split(':');const e=sel[0];
  if(a==='make'){const c=ucost(0,t);if(e&&money[0]>=c&&e.q.length<5){cmd({c:'make',id:e.id,ty:t});if(NET&&NET.role==='client')toast(D(0,t).n+' buyurtma qilindi');}}
- else if(a==='build'){placing=t;toast('Yorug‘ hudud ichida joyni bosing');}
+ else if(a==='build'){placing=t;toast('Bo‘sh joyni bosing yoki ✕ bilan bekor qiling');}
  else if(a==='cancel'){placing=null;targeting=false;}
+ else if(a==='csite'){if(e&&e.built<1){cmd({c:'csite',id:e.id});sel=[];toast('Qurilish bekor qilindi, pul qaytdi');}}
  else if(a==='repair'){if(e)cmd({c:'rep',id:e.id});}
  else if(a==='sell'){if(e){if(e.sellAt&&time-e.sellAt<2.5){cmd({c:'sell',id:e.id});sel=[];toast(e.d.n+' sotildi');}else{e.sellAt=time;toast('Sotish uchun yana bir marta bosing');}}}
  else if(a==='army'){sel=ents.filter(e=>e.team===0&&!e.isB&&e.d.wpn);if(!sel.length)toast('Hali jangchilar yo‘q');}
@@ -1417,7 +1443,7 @@ document.addEventListener('touchmove',e=>{if(!e.target.closest('.scr,.card,#pbtn
 cv.addEventListener('pointerup',ptrUp);cv.addEventListener('pointercancel',ptrUp);
 cv.addEventListener('wheel',e=>{e.preventDefault();cam.z=Math.max(.3,Math.min(2.4,cam.z*(e.deltaY<0?1.1:.9)));},{passive:false});
 function pickS(sx,sy){let best=null,bs=1e9;
- for(const e of ents){if(!shown(e))continue;const h=e.isB?ehgt(e)*.45:e.d.air?flyH(e):8;const[px,py,ok]=PJ(e.x,h,e.y);if(!ok)continue;const[qx,qy]=PJ(e.x+e.r,h,e.y);const rr=Math.hypot(qx-px,qy-py);
+ for(const e of ents){if(!shown(e))continue;const h=e.isB?ehgt(e)*.45*(e.built<1?.12+.88*e.built:1):e.d.air?flyH(e):8;const[px,py,ok]=PJ(e.x,h,e.y);if(!ok)continue;const[qx,qy]=PJ(e.x+e.r,h,e.y);const rr=Math.hypot(qx-px,qy-py);
   const d=Math.hypot(px-sx,py-sy),lim=e.isB?rr*1.25+8:rr+20;if(d<lim){const sc=d/lim+(e.isB?.6:0);if(sc<bs){bs=sc;best=e;}}}
  if(best)return best;const w=toW(sx,sy);for(const o of oils)if(dist(o,w)<o.r+16)return o;for(const p of piles)if(p.amt>0&&dist(p,w)<p.r+10)return p;return null;}
 function tap(sx,sy){
@@ -1426,13 +1452,14 @@ function tap(sx,sy){
  const w=toW(sx,sy);lastKey='';
  if(placing){const d=D(0,placing);if(money[0]<d.cost){toast('Pul yetmaydi');placing=null;return;}
   if(!canPlace(0,placing,w.x,w.y)){toast('Bu yerga qurib bo‘lmaydi');return;}
-  cmd({c:'build',ty:placing,x:Math.round(w.x),y:Math.round(w.y),dz:sel.filter(e=>e.type==='dozer').map(e=>e.id)});placing=null;pings.push({x:w.x,y:w.y,t:.6,m:.6,c:'#f0b43c'});return;}
+  cmd({c:'build',ty:placing,x:Math.round(w.x),y:Math.round(w.y),dz:sel.filter(e=>e.type==='dozer').map(e=>e.id)});placing=null;pings.push({x:w.x,y:w.y,t:.6,m:.6,c:'#f0b43c'});toast('Bekor qilish uchun binoni ikki marta bosing');return;}
  if(targeting){const k=targeting;targeting=false;cmd({c:'pw',k,x:Math.round(w.x),y:Math.round(w.y)});pings.push({x:w.x,y:w.y,t:1,m:1,c:'#ff5a3c',big:1});return;}
  const h=pickS(sx,sy),mine=sel.filter(e=>e.team===0&&!e.isB),now=performance.now();
  if(h&&h.oil){if(mine.length){const inf=mine.filter(e=>e.d.arm==='inf');cmd({c:'mv',l:mine.map((u,i)=>[u.id,Math.round(h.x+Math.cos(i*1.3)*(h.r+12)),Math.round(h.y+Math.sin(i*1.3)*(h.r+12))])});pings.push({x:h.x,y:h.y,t:.6,m:.6,c:'#f0b43c'});toast(inf.length?'Askarlar neft bazasini egallaydi':'Egallash uchun askar yoki granatachi kerak');}else toast(h.owner===0?'Neft bazasi sizniki: har 5 soniyada +$60':'Askar yoki granatachini tanlab, shu yerga bosing — egallaydi');return;}
  if(h&&h.pile){const tr=mine.filter(e=>e.type==='truck');if(tr.length){cmd({c:'pile',ids:tr.map(t=>t.id),pi:piles.indexOf(h)});pings.push({x:h.x,y:h.y,t:.6,m:.6,c:'#f0b43c'});}else sel=[];return;}
  if(h&&h.team===0){
   if(!h.isB&&lastTap.id===h.id&&now-lastTap.t<450){sel=ents.filter(e=>e.team===0&&e.type===h.type&&inView(e));}
+  else if(h.isB&&h.built<1&&lastTap.id===h.id&&now-lastTap.t<450)sel=[h];
   else if(h.isB&&h.built<1&&mine.some(e=>e.type==='dozer')){cmd({c:'job',ids:mine.filter(d=>d.type==='dozer').map(d=>d.id),sid:h.id});}
   else sel=[h];
   lastTap={id:h.id,t:now};return;}
@@ -1449,6 +1476,7 @@ function doCmd(T,c){const E=id=>ents.find(e=>e.id===id&&e.team===T),Es=ids=>(ids
  switch(c.c){
  case'make':{const e=E(c.id),cost=ucost(T,c.ty);if(e&&e.built>=1&&makes(e).includes(c.ty)&&unitOK(T,c.ty)&&money[T]>=cost&&e.q.length<5){money[T]-=cost;e.q.push(c.ty);}break;}
  case'rep':{const e=E(c.id);if(e)e.rep=!e.rep;break;}
+ case'csite':{const e=E(c.id);if(e&&e.isB&&e.team===T&&e.built<1&&e.hp>0){money[T]+=e.d.cost||0;e.sold=true;e.hp=0;}break;}
  case'sell':{const e=E(c.id);if(e&&e.isB&&e.type!=='hq'&&e.hp>0)sell(e);break;}
  case'stop':for(const u of Es(c.ids)){u.mx=null;u.tgt=null;u.forced=false;u.job=null;if(u.d.jet){u.ox=u.x;u.oy=u.y;}}break;
  case'build':{const d=D(T,c.ty);if(!canB(T,c.ty)||money[T]<d.cost||(d.req&&!hasBld(T,d.req))||!canPlace(T,c.ty,c.x,c.y))break;money[T]-=d.cost;const site=add(T,c.ty,c.x,c.y,0);BLD.push(site);
@@ -1493,12 +1521,12 @@ function clientTick(dt){time+=dt;const k=Math.min(1,dt*7);
  for(const f of fx)f.t-=dt;fx=fx.filter(f=>f.t>0);for(const p of pings)p.t-=dt;pings=pings.filter(p=>p.t>0);
  for(const b of BLD)if(b.built>=1&&b.hp<b.max*.5&&Math.random()<dt*4)fx.push({k:'bsmoke',x:b.x+(Math.random()-.5)*b.r,y:b.y+(Math.random()-.5)*b.r,t:1.6,m:1.6});
  if((fogT-=dt)<=0){fogT=.2;fogUpdate();sel=sel.filter(shown);}
- if(NET.got&&!over){if(!hqOf(0))finish(false);else if(TEAMS.slice(1).every(t=>!hqOf(t)))finish(true);}}
+ if(NET.got&&!over){if(!alive(0))finish(false);else if(TEAMS.slice(1).every(t=>!alive(t)))finish(true);}}
 function newGameNet(S,slot,role){NET.slot=slot;NET.role=role;NET.got=0;const n=S.n;NT=n;TEAMS=[...Array(n).keys()];
  const m=t=>role==='client'?(t===slot?0:t===0?slot:t):t;
  fac=[];TEAM.length=0;TEAMD.length=0;TNAME.length=0;BI=[];
  for(let t=0;t<n;t++){const c=COLS[S.col[t]]||COLS[t];fac[m(t)]=S.fac[t];TEAM[m(t)]=c.c;TEAMD[m(t)]=c.d;TNAME[m(t)]=S.names[t]||c.n;BI[m(t)]=BORD[n][t];}
- dv=Object.assign({},DIFF.norm,{mul:1});ents=[];shots=[];fx=[];pings=[];strikes=[];sel=[];placing=null;targeting=false;over=false;paused=false;nid=1;time=0;
+ dv=Object.assign({},DIFF.norm,{mul:1});ELIM=[];ents=[];shots=[];fx=[];pings=[];strikes=[];sel=[];placing=null;targeting=false;over=false;paused=false;nid=1;time=0;
  charge=TEAMS.map(()=>0);SUPC=TEAMS.map(()=>0);money=TEAMS.map(()=>5000);vis=new Uint8Array(FC*FR);seen=new Uint8Array(FC*FR);REP=new Map();
  piles=PILES0.map(([x,y,a])=>({pile:1,x,y,r:30,amt:a}));oils=OIL0.map(([x,y])=>({oil:1,x,y,r:24,owner:-1,cp:0,ct:-1,tick:0}));
  if(role==='host')for(let t=0;t<n;t++){const[x,y]=BASE[BORD[n][t]],a=Math.atan2(CY-y,CX-x);add(t,'hq',x,y);add(t,'dozer',x+Math.cos(a)*74,y+Math.sin(a)*74);}
@@ -1545,13 +1573,13 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
 requestAnimationFrame(loop);
 if(location.hash==='#garage'){const GS=new THREE.Scene();GS.background=new THREE.Color('#9a9e98');GS.add(new THREE.HemisphereLight('#e8eef5','#55524a',.5));const dl=new THREE.DirectionalLight('#fff1dc',1);dl.position.set(-200,400,150);dl.castShadow=true;Object.assign(dl.shadow.camera,{left:-400,right:400,top:400,bottom:-400});dl.shadow.mapSize.set(2048,2048);GS.add(dl);
  const gp=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.MeshLambertMaterial({color:'#a7aaa4'}));gp.rotation.x=-Math.PI/2;gp.receiveShadow=true;GS.add(gp);
- const INF=location.search.includes('inf');const ROWS=INF?[['usa',0,['rifle','rpg']],['china',1,['rifle','rpg']],['gla',3,['rifle','rpg']]]:[['usa',0,['tank','paladin','jeep','avenger','tomahawk','dozer','heli','jet','truck*']],['china',1,['tank','gattling','dragon','heavy','inferno','nuke','jet','truck']],['gla',3,['scorpion','marauder','technical','buggy','quad','scud','truck']]];
+ const DZ=location.search.includes('dz'),INF=location.search.includes('inf')||DZ;const ROWS=DZ?[['usa',0,['dozer']],['china',1,['dozer']]]:INF?[['usa',0,['rifle','rpg']],['china',1,['rifle','rpg']],['gla',3,['rifle','rpg']]]:[['usa',0,['tank','paladin','jeep','avenger','tomahawk','dozer','heli','jet','truck*']],['china',1,['tank','gattling','dragon','heavy','inferno','nuke','jet','truck']],['gla',3,['scorpion','marauder','technical','buggy','quad','scud','truck']]];
  const TK=location.search.includes('tk'),BL=location.search.includes('bl');const TT=['tank','paladin','gattling','dragon','heavy','scorpion','marauder'];if(BL){const BR=[['usa',0,['hq','power','supply','barracks','factory','airfield','patriot','strat','super']],['china',1,['hq','power','barracks','factory','gattower','bunker','propaganda','super']],['gla',3,['hq','supply','barracks','factory','tunnel','stinger','palace','blackmarket','super']]];
  const HQV=location.search.includes('hqv');BR.forEach(([F,ci,list],r)=>(HQV?['hq']:list).forEach((ty,i)=>{const md=bmodel(ty,F,COLS[ci].c,COLS[ci].d);const root=new THREE.Group();const b=new THREE.Mesh(md.geo,VMAT);b.castShadow=b.receiveShadow=true;root.add(b);if(md.tur){const t=new THREE.Mesh(md.tur,VMAT);t.position.y=md.turY;t.rotation.y=.4;t.castShadow=true;root.add(t);}addCloth(root,md.flags,COLS[ci].c);if(HQV)root.position.set(-120+r*120,0,-20);else root.position.set(-360+i*92,0,-150+r*120);root.rotation.y=-.3;GS.add(root);}));}
 else ROWS.forEach(([F,ci,list],r)=>(TK?list.filter(x=>TT.includes(x)):list).forEach((ty,i)=>{const air=ty.endsWith('*');ty=ty.replace('*','');const d=air?Object.assign({},U[ty],{air:1}):U[ty];const md=umodel(ty,F,COLS[ci].c,COLS[ci].d,d);const root=new THREE.Group();const b=new THREE.Mesh(md.geo,VMAT);b.castShadow=true;root.add(b);
   if(md.tur){const t=new THREE.Mesh(md.tur,VMAT);t.position.y=md.turY;t.rotation.y=.35;t.castShadow=true;root.add(t);}for(const rr of md.rot||[]){const m=new THREE.Mesh(rr.tail?tailRotorGeo:rotorGeo,VMAT);m.position.set(rr.x,rr.y,0);if(rr.tail)m.rotation.x=Math.PI/2;root.add(m);}
-  root.position.set(TK?-200+i*90:-280+i*70,(d.air?20:0),TK?-80+r*80:-110+r*95);root.rotation.y=TK?-.75:-.5;root.scale.setScalar(TK?1.9:1.4);if(INF){root.position.set(-235+i*50+r*112,0,-40+r*10);root.scale.setScalar(4.2);root.rotation.y=-.9;}GS.add(root);}));
- const GC=new THREE.PerspectiveCamera(30,1,1,5000);const zm=location.search.includes('inf')?.5:location.search.includes('hqv')?.62:location.search.includes('bz')?.55:location.search.includes('z')?.45:TK?.55:BL?1.35:1;GC.position.set(-40*zm-150*(1-zm),420*zm,420*zm-60*(1-zm));GC.lookAt(-150*(1-zm),0,-60*(1-zm));
+  root.position.set(TK?-200+i*90:-280+i*70,(d.air?20:0),TK?-80+r*80:-110+r*95);root.rotation.y=TK?-.75:-.5;root.scale.setScalar(TK?1.9:1.4);if(INF){root.position.set(DZ?-120+r*130:-235+i*50+r*112,0,-40+r*10);root.scale.setScalar(DZ?2.6:4.2);root.rotation.y=-.9;}GS.add(root);}));
+ const GC=new THREE.PerspectiveCamera(30,1,1,5000);const zm=location.search.includes('dz')?.45:location.search.includes('inf')?.5:location.search.includes('hqv')?.62:location.search.includes('bz')?.55:location.search.includes('z')?.45:TK?.55:BL?1.35:1;GC.position.set(-40*zm-150*(1-zm),420*zm,420*zm-60*(1-zm));GC.lookAt(-150*(1-zm),0,-60*(1-zm));
  $('menu').hidden=true;try{$('hud').style.display='none';document.querySelectorAll('#bar,#panel,#mini,#cmdbar').forEach(e=>e.style.display='none');}catch(e){}draw=function(){WINDU.t.value=performance.now()/1000;const w=cv.width,h=cv.height;GC.aspect=w/h;GC.updateProjectionMatrix();R3.render(GS,GC);};}
 }
 </script>
